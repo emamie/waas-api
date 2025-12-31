@@ -11,15 +11,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
-            StaticsSeeder::class,
-            AdminSeeder::class,
-            ServiceSeeder::class,
-            ServiceAdminRoleSeeder::class,
-            ChannelSeeder::class,
-            ChannelDepartmentSeeder::class,
-            SuperAdminSeeder::class,
-            AdminAdminRoleSeeder::class,
-        ]);
+        // $this->call();
     }
 }
