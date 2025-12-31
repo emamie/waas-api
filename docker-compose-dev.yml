@@ -1,0 +1,144 @@
+networks:
+  waas-dev:
+    name: waas-dev 
+    driver: bridge
+
+volumes:
+  waas_mysql_data_dev:
+    driver: local
+  waas_redis_data_dev:
+    driver: local
+  waas_app_data_dev:
+    driver: local
+services:
+  app_dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        HTTP_PROXY: ${HTTP_PROXY}
+    image: ${IMAGE}:${IMAGE_TAG} 
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl","-L","http://localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"       
+        max-file: "5"         
+    ports:
+      - "${APP_PUBLISH_PORT}:80"
+    volumes:
+      - waas_app_data_dev:/var/www/html/storage
+    environment:
+      - APP_URL=${APP_URL}
+      - APP_KEY=${APP_KEY}
+      - APP_DEBUG=${APP_DEBUG}
+      - APP_ENV=${APP_ENV}
+      - APP_TIMEZONE=Asia/Tehran
+      - DB_CONNECTION=mariadb
+      - SESSION_DRIVER=redis
+      - REDIS_CLIENT=phpredis
+      - CACHE_STORE=redis
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public
+      - DB_HOST=${DB_CONTAINER_NAME}
+      - DB_PORT=3306
+      - DB_DATABASE=${DB_DATABASE}
+      - DB_USERNAME=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - REDIS_HOST=${APP_REDIS_NAME}
+      - REDIS_PASSWORD=${APP_REDIS_PASSWORD}
+      - SENTRY_LARAVEL_DSN=${SENTRY_LARAVEL_DSN}
+      - SENTRY_TRACES_SAMPLE_RATE=${SENTRY_TRACES_SAMPLE_RATE}
+      - IAM_JWK_URL=${IAM_JWK_URL}
+      - IAM_AUTHORIZE_URL=${IAM_AUTHORIZE_URL}
+      - IAM_TOKEN_URL=${IAM_TOKEN_URL}
+      - IAM_ISSUER=${IAM_ISSUER}
+      - IAM_CLIENT_ID=${IAM_CLIENT_ID}
+      - IAM_CLIENT_SECRET=${IAM_CLIENT_SECRET}
+      - IAM_REDIRECT_URI=${IAM_REDIRECT_URI}
+      - SMS_DRIVER=${SMS_DRIVER}
+      - SIAGHAPI_USER=${SIAGHAPI_USER}
+      - SIAGHAPI_KEY=${SIAGHAPI_KEY}
+      - NEGIN_LINE=${NEGIN_LINE}
+      - NEGIN_USERNAME=${NEGIN_USERNAME}
+      - NEGIN_PASSWORD=${NEGIN_PASSWORD}
+      - JWT_PASSPHRASE=${JWT_PASSPHRASE}
+      - POINT_SYSTEM_API_TOKEN=${POINT_SYSTEM_API_TOKEN}
+      - WAAS_ADMIN_CLIENT_ID=${WAAS_ADMIN_CLIENT_ID}
+      - WAAS_ADMIN_BASE_URL=${WAAS_ADMIN_BASE_URL}
+      - WAAS_ADMIN_CACHE_KEYS_TTL=${WAAS_ADMIN_CACHE_KEYS_TTL}
+      - WAAS_ADMIN_ISSUER=${WAAS_ADMIN_ISSUER}
+      - WAAS_ADMIN_LEEWAY=${WAAS_ADMIN_LEEWAY}
+      - WAAS_APP_BASE_URL=${WAAS_APP_BASE_URL}
+      - WAAS_APP_PRIVATE_KEY=${WAAS_APP_PRIVATE_KEY}
+      - WAAS_APP_PUBLIC_KEY=${WAAS_APP_PUBLIC_KEY}
+      - WAAS_APP_PRIVATE_KEY_PASSPHRASE=${WAAS_APP_PRIVATE_KEY_PASSPHRASE}
+      - WAAS_ADMIN_PRIVATE_KEY=${WAAS_ADMIN_PRIVATE_KEY}
+      - WAAS_ADMIN_PUBLIC_KEY=${WAAS_ADMIN_PUBLIC_KEY}
+      - WAAS_ADMIN_PRIVATE_KEY_PASSPHRASE=${WAAS_ADMIN_PRIVATE_KEY_PASSPHRASE}
+      - APP_API_KEY=${APP_API_KEY}
+      - SHAD_LANDING_ID=${SHAD_LANDING_ID}
+      - SHAD_USERNAME=${SHAD_USERNAME}
+      - SHAD_PASSWORD=${SHAD_PASSWORD}
+    depends_on:
+      db_dev:
+        condition: service_started
+      redis_dev:
+        condition: service_started
+    networks:
+      - waas-dev
+
+  db_dev:
+    image: ${DB_IMAGE}:${DB_IMAGE_TAG}
+    container_name: ${DB_CONTAINER_NAME}
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"       
+        max-file: "5"  
+    ports:
+      - "${DB_PUBLISH_PORT}:3306"
+    volumes: 
+      - waas_mysql_data_dev:/var/lib/mysql
+    environment:
+      - MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+      - MARIADB_DATABASE=${DB_DATABASE}
+      - MARIADB_USER=${DB_USER}
+      - MARIADB_PASSWORD=${DB_PASSWORD}
+    # command: '--default-authentication-plugin=mysql_native_password'
+    networks:
+      - waas-dev
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "${DB_USER}", "-p${DB_PASSWORD}"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+      
+  redis_dev:
+    image: docker.itc.razavi.ir/redis:alpine
+    container_name: ${APP_REDIS_NAME}
+    restart: always
+    environment:
+      REDIS_ARGS: "--requirepass ${APP_REDIS_PASSWORD}"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"       
+        max-file: "5"  
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a ${APP_REDIS_PASSWORD} ping | grep PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+    command: ["redis-server", "--requirepass", "${APP_REDIS_PASSWORD}"]
+    volumes:
+      - waas_redis_data_dev:/data
+    networks:
+      - waas-dev
+      

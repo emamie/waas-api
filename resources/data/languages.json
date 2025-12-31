@@ -1,0 +1,19 @@
+{
+    "fa": {"name": "Persian", "nativeName": "فارسی"},
+    "ar": {"name": "Arabic", "nativeName": "العربية"},
+    "en": {"name": "English", "nativeName": "English"},
+    "ur": {"name": "Urdu", "nativeName": "اردو"},
+    "zh": {"name": "Chinese", "nativeName": "中文 (Zhōngwén), 汉语, 漢語"},
+    "es": {"name": "Spanish", "nativeName": "español, castellano"},
+    "hi": {"name": "Hindi", "nativeName": "हिन्दी, हिंदी"},
+    "bn": {"name": "Bengali", "nativeName": "বাংলা"},
+    "pt": {"name": "Portuguese", "nativeName": "Português"},
+    "ru": {"name": "Russian", "nativeName": "русский язык"},
+    "ja": {"name": "Japanese", "nativeName": "日本語 (にほんご／にっぽんご)"},
+    "pa": {"name": "Panjabi, Punjabi", "nativeName": "ਪੰਜਾਬੀ, پنجابی‎"},
+    "de": {"name": "German", "nativeName": "Deutsch"},
+    "jv": {"name": "Javanese", "nativeName": "basa Jawa"},
+    "fr": {"name": "French", "nativeName": "français, langue française"},
+    "tr": {"name": "Turkish", "nativeName": "Türkçe"},
+    "ko": {"name": "Korean", "nativeName": "한국어 (Hangugeo)"}
+}
