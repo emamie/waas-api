@@ -1,0 +1,2170 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+      "title": "KCG HFT API",
+      "version": "v2"
+    },
+    "paths": {
+      "/api/Account/Login": {
+        "post": {
+          "tags": [
+            "Account"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Account/LoginTwoFactor": {
+        "post": {
+          "tags": [
+            "Account"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginTwoFactorViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginTwoFactorViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginTwoFactorViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Account/Register": {
+        "post": {
+          "tags": [
+            "Account"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Account/GetProfile": {
+        "get": {
+          "tags": [
+            "Account"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Account/EditProfile": {
+        "post": {
+          "tags": [
+            "Account"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Account/ChangePassword": {
+        "post": {
+          "tags": [
+            "Account"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangePasswordViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangePasswordViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangePasswordViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Account/ForgotPassword": {
+        "post": {
+          "tags": [
+            "Account"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForgotPasswordViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForgotPasswordViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForgotPasswordViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Account/ResetPassword": {
+        "post": {
+          "tags": [
+            "Account"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetPasswordViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetPasswordViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetPasswordViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Account/GetUserRoles": {
+        "get": {
+          "tags": [
+            "Account"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ApiInfo/Insert": {
+        "post": {
+          "tags": [
+            "ApiInfo"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiInfoViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiInfoViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiInfoViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ApiInfo/Update": {
+        "post": {
+          "tags": [
+            "ApiInfo"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiInfoViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiInfoViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiInfoViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ApiInfo/Get": {
+        "get": {
+          "tags": [
+            "ApiInfo"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ApiInfo/GetWallet": {
+        "get": {
+          "tags": [
+            "ApiInfo"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/SmartBotReport": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "parameters": [
+            {
+              "name": "BotId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/DashboardInfo": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/WalletBalance": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "parameters": [
+            {
+              "name": "Type",
+              "in": "query",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/AgentUsersInfo": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/SmartBotTransaction": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "parameters": [
+            {
+              "name": "BotId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/InsertBot": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/InsertSmartTrade": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartTradeEditViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartTradeEditViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartTradeEditViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/InsertScalper": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalperEditViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalperEditViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalperEditViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/InsertSmartGrid": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartGridEditViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartGridEditViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartGridEditViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/SmartGridDetail": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "parameters": [
+            {
+              "name": "botId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/Simulate": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulateViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulateViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulateViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/UserTotalPNL": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/UserDailyTotalPNL": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/SmartBotList": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/BotDailyPNL": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "parameters": [
+            {
+              "name": "id",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/BotTransactionList": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/BotSuspendedList": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/BotOutOfRangeList": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/BotTransactionReport": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotReportViewModelRQ"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotReportViewModelRQ"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotReportViewModelRQ"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/BestBotList": {
+        "get": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/GetBasketItems": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/SetBasketBots": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetBasketViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetBasketViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetBasketViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/GetBasketList": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Bot/GetBasketBotList": {
+        "post": {
+          "tags": [
+            "Bot"
+          ],
+          "parameters": [
+            {
+              "name": "id",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/List": {
+        "get": {
+          "tags": [
+            "ETF"
+          ],
+          "parameters": [
+            {
+              "name": "Pricing",
+              "in": "query",
+              "schema": {
+                "type": "string",
+                "default": "USDT"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/ETFInfo": {
+        "post": {
+          "tags": [
+            "ETF"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/ETFInfoUpdate": {
+        "post": {
+          "tags": [
+            "ETF"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/ETFAsset": {
+        "get": {
+          "tags": [
+            "ETF"
+          ],
+          "parameters": [
+            {
+              "name": "ETFId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/InvestorTransaction": {
+        "post": {
+          "tags": [
+            "ETF"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/GetHistory": {
+        "post": {
+          "tags": [
+            "ETF"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFInfoRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/DoSettlement": {
+        "post": {
+          "tags": [
+            "ETF"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/GetSettlementList": {
+        "post": {
+          "tags": [
+            "ETF"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/SetPayment": {
+        "post": {
+          "tags": [
+            "ETF"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFSetPayTransactionViewModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFSetPayTransactionViewModel"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ETFSetPayTransactionViewModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/GetPaymentList": {
+        "post": {
+          "tags": [
+            "ETF"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/CreateBill": {
+        "post": {
+          "tags": [
+            "ETF"
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetBillRequest"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetBillRequest"
+                }
+              },
+              "application/*+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetBillRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/GetBill": {
+        "get": {
+          "tags": [
+            "ETF"
+          ],
+          "parameters": [
+            {
+              "name": "Id",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/ETF/BillList": {
+        "get": {
+          "tags": [
+            "ETF"
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/api/Market/MarketList": {
+        "get": {
+          "tags": [
+            "Market"
+          ],
+          "parameters": [
+            {
+              "name": "Pricing",
+              "in": "query",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "ApiInfoViewModel": {
+          "type": "object",
+          "properties": {
+            "platformId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "status": {
+              "$ref": "#/components/schemas/EnumApiStatus"
+            },
+            "apiKey": {
+              "type": "string",
+              "nullable": true
+            },
+            "secretkey": {
+              "type": "string",
+              "nullable": true
+            },
+            "code": {
+              "type": "string",
+              "nullable": true
+            },
+            "isUpdatable": {
+              "type": "boolean"
+            },
+            "userSubset": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "BotReportViewModelRQ": {
+          "type": "object",
+          "properties": {
+            "botId": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "marketId": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "startDate": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true
+            },
+            "endDate": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true
+            },
+            "orderStatus": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "botType": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "userName": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "BotViewModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "userName": {
+              "type": "string",
+              "nullable": true
+            },
+            "apiInfoId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "strategy": {
+              "$ref": "#/components/schemas/EnumStrategy"
+            },
+            "marketId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "marketPricing": {
+              "type": "string",
+              "nullable": true
+            },
+            "marketTrading": {
+              "type": "string",
+              "nullable": true
+            },
+            "name": {
+              "type": "string",
+              "nullable": true
+            },
+            "pricing": {
+              "$ref": "#/components/schemas/EnumPricing"
+            },
+            "pricingInvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "tradingInvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "waitInvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "pricingHold": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "gridLevel": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "gridStep": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "lowerPrice": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "upperPrice": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "takeProfit": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "stopLoss": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "stopLossTrailing": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "lowerStopLoss": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "lowerStopLossMargin": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "upperStopLoss": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "upperStopLossMargin": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "stopLossIndicator": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "priceIndex": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "lastPrice": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "lastGrid": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "lastBuy": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "entryPrice": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "tradeVal": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "holdVal": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "stopTime": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true
+            },
+            "status": {
+              "$ref": "#/components/schemas/EnumBotStatus"
+            },
+            "createTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "lastUpdate": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true
+            },
+            "entryTrailing": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "exitTrailing": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "exitIndicators": {
+              "type": "string",
+              "nullable": true
+            },
+            "entryIndicators": {
+              "type": "string",
+              "nullable": true
+            },
+            "amounting": {
+              "$ref": "#/components/schemas/EnumAmounting"
+            },
+            "botType": {
+              "$ref": "#/components/schemas/EnumBotType"
+            },
+            "investType": {
+              "$ref": "#/components/schemas/EnumInvestType"
+            },
+            "hasTransaction": {
+              "type": "boolean"
+            },
+            "investOfProfit": {
+              "type": "boolean",
+              "nullable": true
+            },
+            "updateAllBots": {
+              "type": "boolean",
+              "nullable": true
+            },
+            "takeHarvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "exitHarvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "harvestIndex": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "exitTrailingHarvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "historicUpperPrice": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "enterInvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "dubleTrailing": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ChangePasswordViewModel": {
+          "required": [
+            "currentPassword",
+            "newPassword"
+          ],
+          "type": "object",
+          "properties": {
+            "currentPassword": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "newPassword": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "ETFInfoRequest": {
+          "type": "object",
+          "properties": {
+            "etfId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "pricing": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ETFSetPayTransactionViewModel": {
+          "type": "object",
+          "properties": {
+            "credit": {
+              "type": "number",
+              "format": "double"
+            },
+            "debit": {
+              "type": "number",
+              "format": "double"
+            },
+            "note": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "EnumAmounting": {
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "EnumApiStatus": {
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "EnumBotStatus": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "EnumBotType": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "EnumInvestType": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "EnumPricing": {
+          "enum": [
+            1,
+            2
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "EnumStrategy": {
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "ForgotPasswordViewModel": {
+          "type": "object",
+          "properties": {
+            "userName": {
+              "type": "string",
+              "nullable": true
+            },
+            "returnUrl": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "GetBillRequest": {
+          "type": "object",
+          "properties": {
+            "etFid": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "token": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "price": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "pricing": {
+              "type": "string",
+              "nullable": true
+            },
+            "requestBy": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "LoginTwoFactorViewModel": {
+          "type": "object",
+          "properties": {
+            "userName": {
+              "type": "string",
+              "nullable": true
+            },
+            "loginMethod": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "token": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "LoginViewModel": {
+          "required": [
+            "userName"
+          ],
+          "type": "object",
+          "properties": {
+            "userName": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "password": {
+              "type": "string",
+              "nullable": true
+            },
+            "phoneNumber": {
+              "type": "string",
+              "nullable": true
+            },
+            "loginMethod": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "returnUrl": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ProfileApiInfoViewModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "platformId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "status": {
+              "$ref": "#/components/schemas/EnumApiStatus"
+            },
+            "apiKey": {
+              "type": "string",
+              "nullable": true
+            },
+            "secretkey": {
+              "type": "string",
+              "nullable": true
+            },
+            "code": {
+              "type": "string",
+              "nullable": true
+            },
+            "platformName": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ProfileViewModel": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "nullable": true
+            },
+            "emailVerified": {
+              "type": "boolean"
+            },
+            "phoneNumber": {
+              "type": "string",
+              "nullable": true
+            },
+            "phoneVerified": {
+              "type": "boolean"
+            },
+            "firstName": {
+              "type": "string",
+              "nullable": true
+            },
+            "lastName": {
+              "type": "string",
+              "nullable": true
+            },
+            "nationalId": {
+              "type": "string",
+              "nullable": true
+            },
+            "imei": {
+              "type": "string",
+              "nullable": true
+            },
+            "plan": {
+              "type": "string",
+              "nullable": true
+            },
+            "remainCredit": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "userName": {
+              "type": "string",
+              "nullable": true
+            },
+            "isComplite": {
+              "type": "boolean"
+            },
+            "referalCode": {
+              "type": "string",
+              "nullable": true
+            },
+            "apiInfo": {
+              "$ref": "#/components/schemas/ProfileApiInfoViewModel"
+            }
+          },
+          "additionalProperties": false
+        },
+        "RegisterViewModel": {
+          "required": [
+            "userName"
+          ],
+          "type": "object",
+          "properties": {
+            "userName": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "nullable": true
+            },
+            "password": {
+              "type": "string",
+              "nullable": true
+            },
+            "phoneNumber": {
+              "type": "string",
+              "nullable": true
+            },
+            "nationalId": {
+              "type": "string",
+              "nullable": true
+            },
+            "referalCode": {
+              "type": "string",
+              "nullable": true
+            },
+            "firstName": {
+              "type": "string",
+              "nullable": true
+            },
+            "lastName": {
+              "type": "string",
+              "nullable": true
+            },
+            "agentUser": {
+              "type": "string",
+              "nullable": true
+            },
+            "loginMethod": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ResetPasswordViewModel": {
+          "type": "object",
+          "properties": {
+            "token": {
+              "type": "string",
+              "nullable": true
+            },
+            "username": {
+              "type": "string",
+              "nullable": true
+            },
+            "newPassword": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ScalperEditViewModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "marketId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "name": {
+              "type": "string",
+              "nullable": true
+            },
+            "expireDate": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true
+            },
+            "status": {
+              "$ref": "#/components/schemas/EnumBotStatus"
+            },
+            "strategy": {
+              "$ref": "#/components/schemas/EnumStrategy"
+            },
+            "priceTargets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ScalperGridProfitTarget"
+              },
+              "nullable": true
+            },
+            "entryPrice": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "tradeAmount": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "pricing": {
+              "$ref": "#/components/schemas/EnumPricing"
+            },
+            "stopLoss": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "takeProfit": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "pricingInvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "tradingInvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "entryIndicators": {
+              "type": "string",
+              "nullable": true
+            },
+            "exitIndicators": {
+              "type": "string",
+              "nullable": true
+            },
+            "entryTrailing": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "exitTrailing": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ScalperGridProfitTarget": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "volume": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "profit": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "osc_Price": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "additionalProperties": false
+        },
+        "SetBasketViewModel": {
+          "type": "object",
+          "properties": {
+            "basketId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "basketItemIds": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "nullable": true
+            },
+            "investAmount": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "additionalProperties": false
+        },
+        "SimulateViewModel": {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "interval": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "botInfo": {
+              "$ref": "#/components/schemas/BotViewModel"
+            }
+          },
+          "additionalProperties": false
+        },
+        "SmartGridEditViewModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "marketId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "name": {
+              "type": "string",
+              "nullable": true
+            },
+            "expireDate": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true
+            },
+            "status": {
+              "$ref": "#/components/schemas/EnumBotStatus"
+            },
+            "gridLevel": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "gridStep": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "lowerPrice": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "upperPrice": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "pricingInvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "tradingInvest": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "strategy": {
+              "$ref": "#/components/schemas/EnumStrategy"
+            },
+            "takeProfit": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "exitTrailing": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "entryTrailing": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "exitIndicators": {
+              "type": "string",
+              "nullable": true
+            },
+            "entryIndicators": {
+              "type": "string",
+              "nullable": true
+            },
+            "amounting": {
+              "$ref": "#/components/schemas/EnumAmounting"
+            },
+            "pricing": {
+              "$ref": "#/components/schemas/EnumPricing"
+            },
+            "stopLoss": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "SmartTradeEditViewModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "marketId": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "tradeAmount": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "entryPrice": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "stopLoss": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "exitTrailing": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "entryTrailing": {
+              "type": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "stopLossTrailing": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "priceTargets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SmartTradeGridProfitTarget"
+              },
+              "nullable": true
+            },
+            "pricing": {
+              "$ref": "#/components/schemas/EnumPricing"
+            },
+            "strategy": {
+              "$ref": "#/components/schemas/EnumStrategy"
+            },
+            "status": {
+              "$ref": "#/components/schemas/EnumBotStatus"
+            }
+          },
+          "additionalProperties": false
+        },
+        "SmartTradeGridProfitTarget": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "volume": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "profit": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "osc_Price": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "securitySchemes": {
+        "Bearer": {
+          "type": "http",
+          "description": "Please enter token",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        }
+      }
+    },
+    "security": [
+      {
+        "Bearer": [ ]
+      }
+    ]
+  }
