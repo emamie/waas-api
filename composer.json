@@ -39,6 +39,9 @@
             "Database\\Seeders\\": "database/seeders/",
             "Emamie\\Trader\\": "packages/emamie/trader/src/"
         },
+        "classmap": [
+            "packages/emamie/trader/database/seeders"
+        ],
         "files": [
             "app/Helpers/helpers.php",
             "app/Helpers/filesize.php",
