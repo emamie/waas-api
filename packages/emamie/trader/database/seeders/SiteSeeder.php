@@ -47,7 +47,7 @@ class SiteSeeder extends Seeder
                 'owner_id' => $ownerId,
             ],
             [
-                'domain' => 'localhost:8003',
+                'domain' => 'ws.terapack.ir',
                 'site_title' => 'ترا تریدر',
                 'logo' => 'sites/logo-admin3.svg',
                 'primary_color' => '#10B981',

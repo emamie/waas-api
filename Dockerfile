@@ -1,31 +1,84 @@
-FROM docker.itc.razavi.ir/itc/haram-php-fpm-nginx:8.2-alpine
+# Use the official PHP image with FPM
+FROM docker.arvancloud.ir/php:8.3-fpm-alpine
 
+# Set working directory
 WORKDIR /var/www/html
+
+# Install system dependencies and build tools
+RUN apk update \
+    && apk add --no-cache \
+        zlib-dev \
+        oniguruma-dev \
+        nginx \
+        supervisor \
+        curl \
+        nano \
+        bash \
+        git \
+        libpng-dev \
+        libjpeg-turbo-dev \
+        freetype-dev \
+        postgresql-dev \
+        libzip-dev \
+        icu-libs \
+        icu-dev \
+        openldap-dev \
+        libxml2-dev \
+        $PHPIZE_DEPS
+
+# Install PHP extensions
+RUN pecl install redis timezonedb \
+    && docker-php-ext-enable redis timezonedb
+
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd
+
+RUN docker-php-ext-install \
+    pdo \
+    pdo_mysql \
+    mysqli \
+    pdo_pgsql \
+    pgsql \
+    zip \
+    intl \
+    mbstring \
+    exif \
+    pcntl \
+    bcmath \
+    opcache \
+    ldap \
+    soap
+
+# Clean up build dependencies
+RUN apk del $PHPIZE_DEPS
+
+# Install Composer
+COPY --from=docker.arvancloud.ir/composer:latest /usr/bin/composer /usr/bin/composer
 
 # Copy the existing application directory contents
 COPY . .
 
 ARG APP_ENV
-#"http://172.20.40.101:3142"
 ARG HTTP_PROXY 
 ARG HTTPS_PROXY=$HTTP_PROXY 
 
+# Install dependencies based on environment
 RUN if [ "$APP_ENV" != "local" ]; then \
     composer install --no-dev -vvv; \
     else \
     composer install -vvv; \
     fi
 
+# Laravel setup
 RUN php artisan storage:link \
-    &&  php artisan vendor:publish --tag=public --force
-    
+    && php artisan vendor:publish --tag=public --force
 
+# Copy configuration files
 COPY ./docker/supervisord.conf /etc/supervisord.conf
 COPY ./docker/nginx.conf /etc/nginx/nginx.conf
 COPY ./docker/docker-entrypoint.sh /usr/local/bin/
 COPY ./docker/php/custom.php.ini /usr/local/etc/php/conf.d/docker-php-custom.php.ini
 COPY ./docker/php/custom.www.conf /usr/local/etc/php-fpm.d/www.conf
-
 
 # Make the entry point script executable
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
@@ -35,5 +88,5 @@ ENTRYPOINT ["docker-entrypoint.sh"]
 # Expose port 80
 EXPOSE 80
 
-# Start Apache
+# Start php-fpm and nginx via supervisord
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
