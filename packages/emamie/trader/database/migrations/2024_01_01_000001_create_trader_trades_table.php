@@ -13,31 +13,28 @@ return new class extends Migration
     {
         Schema::create('trader_trades', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->uuid('user_id')->index();
-            $table->string('symbol', 50)->index();
-            $table->smallInteger('type')->comment('1=Buy, 2=Sell');
-            $table->smallInteger('status')->default(1)->index()->comment('1=Pending, 2=Active, 3=Completed, 4=Cancelled, 5=Failed');
-            $table->decimal('quantity', 20, 8);
-            $table->decimal('price', 20, 8);
-            $table->decimal('total_amount', 20, 8);
-            $table->decimal('fee', 20, 8)->default(0);
+            $table->uuid('site_id');
+            $table->uuid('user_id');
+            $table->string('symbol');
+            $table->smallInteger('type'); // 1: Buy, 2: Sell
+            $table->smallInteger('status')->default(1); // 1: Pending, 2: Active, 3: Completed, 4: Cancelled, 5: Failed
+            $table->decimal('quantity', 18, 8);
+            $table->decimal('price', 18, 8);
+            $table->decimal('total_amount', 18, 8);
+            $table->decimal('fee', 18, 8)->default(0);
             $table->text('notes')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
-            // Indexes for better query performance
-            $table->index(['user_id', 'status']);
-            $table->index(['symbol', 'type']);
-            $table->index('created_at');
-        });
+            $table->foreign('site_id')
+                ->references('id')
+                ->on('trader_sites')
+                ->onDelete('cascade');
 
-        // Add foreign key constraint (optional, adjust based on your user model)
-        // Schema::table('trader_trades', function (Blueprint $table) {
-        //     $table->foreign('user_id')
-        //           ->references('id')
-        //           ->on('users')
-        //           ->onDelete('cascade');
-        // });
+            $table->index(['site_id', 'user_id']);
+            $table->index('symbol');
+            $table->index('status');
+        });
     }
 
     /**
@@ -48,4 +45,3 @@ return new class extends Migration
         Schema::dropIfExists('trader_trades');
     }
 };
-

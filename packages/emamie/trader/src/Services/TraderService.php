@@ -45,6 +45,14 @@ class TraderService implements TraderServiceInterface
      */
     public function createTrade(array $tradeData): Trade
     {
+        // Automatically set site_id from request if not provided
+        if (!isset($tradeData['site_id'])) {
+            $siteId = request()->attributes->get('trader_site_id');
+            if ($siteId) {
+                $tradeData['site_id'] = $siteId;
+            }
+        }
+
         // Calculate total amount if not provided
         if (!isset($tradeData['total_amount'])) {
             $quantity = $tradeData['quantity'] ?? 0;

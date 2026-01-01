@@ -176,6 +176,8 @@ class TradeController extends Controller
 
             $this->form['user_id'] = auth()->id();
             $this->form['status'] = 1; // Pending
+            
+            // site_id will be automatically set by TraderService from middleware context
 
             $trade = $this->traderService->createTrade($this->form);
 

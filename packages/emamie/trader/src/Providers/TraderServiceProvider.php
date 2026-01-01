@@ -8,6 +8,11 @@ use Emamie\Trader\Repositories\Contracts\TraderRepositoryInterface;
 use Emamie\Trader\Repositories\TraderRepository;
 use Emamie\Trader\Services\Contracts\TraderServiceInterface;
 use Emamie\Trader\Services\TraderService;
+use Emamie\Trader\Services\Contracts\OtoTraderApiServiceInterface;
+use Emamie\Trader\Services\OtoTraderApiService;
+use Emamie\Trader\Services\Contracts\MessageWaySmsServiceInterface;
+use Emamie\Trader\Services\MessageWaySmsService;
+use Emamie\Trader\Http\Middleware\SetRlsContext;
 
 class TraderServiceProvider extends ServiceProvider
 {
@@ -18,7 +23,7 @@ class TraderServiceProvider extends ServiceProvider
     {
         // Register configuration
         $this->mergeConfigFrom(
-            __DIR__ . '/../../../config/trader.php',
+            __DIR__ . '/../../config/trader.php',
             'trader'
         );
 
@@ -33,6 +38,18 @@ class TraderServiceProvider extends ServiceProvider
             TraderServiceInterface::class,
             TraderService::class
         );
+
+        // Register OtoTrader API Service
+        $this->app->bind(
+            OtoTraderApiServiceInterface::class,
+            OtoTraderApiService::class
+        );
+
+        // Register MessageWay SMS Service
+        $this->app->bind(
+            MessageWaySmsServiceInterface::class,
+            MessageWaySmsService::class
+        );
     }
 
     /**
@@ -42,16 +59,16 @@ class TraderServiceProvider extends ServiceProvider
     {
         // Publish configuration
         $this->publishes([
-            __DIR__ . '/../../../config/trader.php' => config_path('trader.php'),
+            __DIR__ . '/../../config/trader.php' => config_path('trader.php'),
         ], 'trader-config');
 
         // Publish migrations
         $this->publishes([
-            __DIR__ . '/../../../database/migrations' => database_path('migrations/vendor/trader'),
+            __DIR__ . '/../../database/migrations' => database_path('migrations/vendor/trader'),
         ], 'trader-migrations');
 
         // Load migrations
-        $this->loadMigrationsFrom(__DIR__ . '/../../../database/migrations');
+        $this->loadMigrationsFrom(__DIR__ . '/../../database/migrations');
 
         // Load routes
         $this->loadRoutes();
@@ -62,12 +79,21 @@ class TraderServiceProvider extends ServiceProvider
      */
     protected function loadRoutes(): void
     {
-        Route::middleware('api')
+        // Apply RLS middleware to all trader routes
+        Route::middleware(['api', SetRlsContext::class])
             ->prefix('api/trader/v1')
-            ->group(__DIR__ . '/../../../routes/api.php');
+            ->group(__DIR__ . '/../../routes/api.php');
 
-        Route::middleware('web')
-            ->group(__DIR__ . '/../../../routes/web.php');
+        // Site info route with custom path
+        Route::middleware(['api', SetRlsContext::class])
+            ->get('api/v1/info', [\Emamie\Trader\Http\Controllers\App\V1\SiteInfoController::class, 'info']);
+
+        Route::middleware(['web', SetRlsContext::class])
+            ->group(__DIR__ . '/../../routes/web.php');
+
+        // Load proxy routes with RLS middleware
+        Route::middleware(['api', SetRlsContext::class])
+            ->group(__DIR__ . '/../../routes/proxy.php');
     }
 }
 

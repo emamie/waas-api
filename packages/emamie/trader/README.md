@@ -73,6 +73,14 @@ Add these to your `.env` file:
 TRADER_DB_CONNECTION=pgsql
 TRADER_DB_PREFIX=trader_
 TRADER_PER_PAGE=15
+
+# MessageWay SMS Service
+MESSAGEWAY_BASE_URL=https://api.msgway.com
+MESSAGEWAY_API_KEY=your_api_key_here
+MESSAGEWAY_ACCEPT_LANGUAGE=fa
+MESSAGEWAY_TIMEOUT=30
+MESSAGEWAY_DEFAULT_PROVIDER=1
+MESSAGEWAY_DEFAULT_COUNTRY_CODE=98
 ```
 
 ## Usage
@@ -133,6 +141,126 @@ class YourService
     }
 }
 ```
+
+### Using the SMS Service (MessageWay)
+
+The package includes a MessageWay SMS service for sending SMS messages and OTP verification.
+
+#### Configuration
+
+Add these environment variables to your `.env` file:
+
+```env
+MESSAGEWAY_BASE_URL=https://api.msgway.com
+MESSAGEWAY_API_KEY=your_api_key_here
+MESSAGEWAY_ACCEPT_LANGUAGE=fa
+MESSAGEWAY_TIMEOUT=30
+MESSAGEWAY_DEFAULT_PROVIDER=1
+MESSAGEWAY_DEFAULT_COUNTRY_CODE=98
+```
+
+Get your `apiKey` from [msgway.com](https://msgway.com/dashboard/projects).
+
+#### Usage Examples
+
+```php
+use Emamie\Trader\Services\Contracts\MessageWaySmsServiceInterface;
+
+class YourController extends Controller
+{
+    public function __construct(
+        private readonly MessageWaySmsServiceInterface $smsService
+    ) {
+    }
+
+    // Send SMS with template
+    public function sendSms()
+    {
+        $result = $this->smsService->send(
+            mobile: '09123456789',
+            message: '12345', // Template ID
+            options: [
+                'params' => ['John', '1234'], // Template parameters
+                'provider' => 1, // Optional: 1=3000x, 2=2000x, 3=9000x
+            ]
+        );
+
+        // $result['status'] => 'success'
+        // $result['referenceID'] => 'ref_123456'
+    }
+
+    // Send OTP
+    public function sendOtp()
+    {
+        $result = $this->smsService->sendOtp(
+            mobile: '09123456789',
+            templateID: 12345,
+            options: [
+                'code' => '1234', // Optional: custom OTP code
+                'expireTime' => 120, // Optional: expiration in seconds
+                'length' => 4, // Optional: OTP length
+                'params' => ['John'], // Optional: template parameters
+            ]
+        );
+
+        // Store $result['referenceID'] for verification
+    }
+
+    // Verify OTP
+    public function verifyOtp()
+    {
+        $result = $this->smsService->verifyOtp(
+            mobile: '09123456789',
+            otp: '1234',
+            countryCode: 98 // Optional
+        );
+
+        // $result['status'] => 'success' or 'error'
+    }
+
+    // Get message status
+    public function getStatus()
+    {
+        $result = $this->smsService->getStatus(
+            otpReferenceID: 'ref_123456'
+        );
+
+        // $result['OTPStatus'] => status string
+        // $result['OTPVerified'] => true/false
+    }
+
+    // Send bulk SMS
+    public function sendBulk()
+    {
+        $success = $this->smsService->sendBulk(
+            mobiles: ['09123456789', '09187654321'],
+            message: '12345', // Template ID
+            options: [
+                'params' => ['John'],
+            ]
+        );
+    }
+}
+```
+
+#### Available Methods
+
+- `send(string $mobile, string $message = '', array $options = [])` - Send SMS message
+- `sendBulk(array $mobiles, string $message = '', array $options = [])` - Send bulk SMS
+- `sendOtp(string $mobile, int $templateID, array $options = [])` - Send OTP via SMS
+- `verifyOtp(string $mobile, string $otp, ?int $countryCode = null)` - Verify OTP
+- `getStatus(string $otpReferenceID)` - Get message/OTP status
+
+#### Options
+
+- `method` - Message method: `sms`, `ivr`, `messenger`, `smart` (default: `sms`)
+- `templateID` - Template ID from msgway.com dashboard
+- `provider` - Provider ID: `1` (3000x), `2` (2000x), `3` (9000x) (default: `1`)
+- `code` - Custom OTP code (optional)
+- `countryCode` - Country code (optional)
+- `expireTime` - OTP expiration time in seconds (optional)
+- `length` - OTP length (optional)
+- `params` - Array of template parameters (max 10, max 40 chars each)
 
 ### Using Enums
 

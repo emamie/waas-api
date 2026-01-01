@@ -9,10 +9,20 @@ use Illuminate\Database\Eloquent\Concerns\HasVersion4Uuids;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Emamie\Trader\Enums\TradeStatusEnum;
 use Emamie\Trader\Enums\TradeTypeEnum;
+use Emamie\Trader\Models\Site;
 
 class Trade extends Model
 {
     use HasFactory, SoftDeletes, HasVersion4Uuids;
+
+    /**
+     * Create a new model instance.
+     */
+    public function __construct(array $attributes = [])
+    {
+        parent::__construct($attributes);
+        $this->connection = config('trader.database.connection', 'pgsql');
+    }
 
     /**
      * Disable auto-incrementing as UUIDs are not auto-incremented
@@ -37,6 +47,7 @@ class Trade extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'site_id',
         'user_id',
         'symbol',
         'type',
@@ -89,6 +100,14 @@ class Trade extends Model
                 $model->{$model->getKeyName()} = (string) \Illuminate\Support\Str::uuid();
             }
         });
+    }
+
+    /**
+     * Get the site that owns the trade
+     */
+    public function site(): BelongsTo
+    {
+        return $this->belongsTo(Site::class, 'site_id');
     }
 
     /**

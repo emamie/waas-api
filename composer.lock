@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1a07450b0886c04e03c49b40f6470f63",
+    "content-hash": "82f08098fd19e4c2b7ffdf3f90ae84bf",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -814,6 +814,70 @@
                 }
             ],
             "time": "2025-03-06T22:45:56+00:00"
+        },
+        {
+            "name": "emamie/trader",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "./packages/emamie/trader",
+                "reference": "01beb50fa11bc6985741ae95c51b8258e07009d8"
+            },
+            "require": {
+                "bensampo/laravel-enum": "^6.11",
+                "illuminate/database": "^12.0",
+                "illuminate/http": "^12.0",
+                "illuminate/routing": "^12.0",
+                "illuminate/support": "^12.0",
+                "php": "^8.2",
+                "zircote/swagger-php": "^4.10"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.13",
+                "orchestra/testbench": "^10.0",
+                "phpunit/phpunit": "^11.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Emamie\\Trader\\Providers\\TraderServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Emamie\\Trader\\": "src/"
+                },
+                "files": [
+                    "src/Helpers/helpers.php"
+                ]
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Emamie\\Trader\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Emamie",
+                    "email": "info@emamie.com"
+                }
+            ],
+            "description": "A Laravel 12 package for trading functionality with OpenAPI support, Enums, Repository pattern, and PostgreSQL compatibility",
+            "keywords": [
+                "laravel",
+                "laravel-package",
+                "openapi",
+                "postgresql",
+                "trading"
+            ],
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "firebase/php-jwt",
@@ -10012,7 +10076,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "emamie/trader": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

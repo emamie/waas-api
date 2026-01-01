@@ -18,7 +18,7 @@ services:
     image: docker.arvancloud.ir/adminer:latest
     restart: always
     ports:
-      - 8001:8080
+      - 8881:8080
   redis:
     image: docker.arvancloud.ir/redis:alpine
     restart: always

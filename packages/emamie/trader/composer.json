@@ -46,7 +46,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Emamie\\Trader\\TraderServiceProvider"
+                "Emamie\\Trader\\Providers\\TraderServiceProvider"
             ]
         }
     },
