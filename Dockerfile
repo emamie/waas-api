@@ -32,11 +32,17 @@ RUN apk update \
         linux-headers \
         $PHPIZE_DEPS
 
-# Install PHP extensions (use Alpine packages to avoid PECL REST fetch issues)
-RUN apk add --no-cache \
-        php83-pecl-redis \
-        php83-pecl-timezonedb \
-    && docker-php-ext-enable redis timezonedb
+# Install PHP extensions via pinned PECL tarballs (bypass REST metadata fetch)
+ENV REDIS_PECL_VERSION=6.0.2 \
+    TIMEZONEDB_PECL_VERSION=2025.2
+
+RUN set -eux; \
+    curl -fsSL https://pecl.php.net/get/redis-${REDIS_PECL_VERSION}.tgz -o /tmp/redis.tgz; \
+    curl -fsSL https://pecl.php.net/get/timezonedb-${TIMEZONEDB_PECL_VERSION}.tgz -o /tmp/timezonedb.tgz; \
+    pecl install /tmp/redis.tgz; \
+    pecl install /tmp/timezonedb.tgz; \
+    docker-php-ext-enable redis timezonedb; \
+    rm -f /tmp/redis.tgz /tmp/timezonedb.tgz
 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd
