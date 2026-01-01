@@ -38,8 +38,12 @@ RUN if [ -n "$HTTP_PROXY" ]; then \
     fi
 
 # Install PHP extensions
-RUN yes "" | pecl install redis timezonedb \
-    && docker-php-ext-enable redis timezonedb
+RUN yes "" | pecl install redis \
+    && docker-php-ext-enable redis 
+
+# Install PHP extensions
+RUN yes "" | pecl install timezonedb \
+    && docker-php-ext-enable timezonedb
 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd
