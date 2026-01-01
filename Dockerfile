@@ -4,6 +4,10 @@ FROM docker.arvancloud.ir/php:8.3-fpm-alpine
 # Set working directory
 WORKDIR /var/www/html
 
+# Build arguments for proxy
+ARG HTTP_PROXY
+ARG HTTPS_PROXY=$HTTP_PROXY
+
 # Install system dependencies and build tools
 RUN apk update \
     && apk add --no-cache \
@@ -24,10 +28,17 @@ RUN apk update \
         icu-dev \
         openldap-dev \
         libxml2-dev \
+        openssl-dev \
+        linux-headers \
         $PHPIZE_DEPS
 
+# Configure PEAR/PECL to use proxy if available
+RUN if [ -n "$HTTP_PROXY" ]; then \
+        pear config-set http_proxy $HTTP_PROXY; \
+    fi
+
 # Install PHP extensions
-RUN pecl install redis timezonedb \
+RUN yes "" | pecl install redis timezonedb \
     && docker-php-ext-enable redis timezonedb
 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
@@ -59,8 +70,6 @@ COPY --from=docker.arvancloud.ir/composer:latest /usr/bin/composer /usr/bin/comp
 COPY . .
 
 ARG APP_ENV
-ARG HTTP_PROXY 
-ARG HTTPS_PROXY=$HTTP_PROXY 
 
 # Install dependencies based on environment
 RUN if [ "$APP_ENV" != "local" ]; then \
