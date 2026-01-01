@@ -18,7 +18,5 @@ php artisan cache:clear
 php artisan event:cache
 php artisan migrate --force
 
-php artisan jwt:generate-key
-
 # Run the original CMD
 exec "$@"
