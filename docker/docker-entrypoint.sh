@@ -9,8 +9,7 @@ cd $TARGET_DIR
 
 
 echo "Laravel initializing..."
-# chown -R www-data:www-data $TARGET_DIR
-chown -R www-data:www-data bootstrap/ storage/ storage/logs/ 
+chown -R nginx:nginx bootstrap/ storage/ storage/logs/ 
 chmod -R g+w bootstrap/ storage/ storage/logs/
 composer dump-autoload
 php artisan config:cache
