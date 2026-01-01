@@ -42,7 +42,7 @@ services:
       - APP_DEBUG=${APP_DEBUG}
       - APP_ENV=${APP_ENV}
       - APP_TIMEZONE=Asia/Tehran
-      - DB_CONNECTION=mariadb
+      - DB_CONNECTION=${DB_CONNECTION}
       - SESSION_DRIVER=redis
       - REDIS_CLIENT=phpredis
       - CACHE_STORE=redis
