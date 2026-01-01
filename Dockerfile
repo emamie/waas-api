@@ -32,18 +32,11 @@ RUN apk update \
         linux-headers \
         $PHPIZE_DEPS
 
-# Configure PEAR/PECL to use proxy if available
-RUN if [ -n "$HTTP_PROXY" ]; then \
-        pear config-set http_proxy $HTTP_PROXY; \
-    fi
-
-# Install PHP extensions
-RUN yes "" | pecl install redis \
-    && docker-php-ext-enable redis 
-
-# Install PHP extensions
-RUN yes "" | pecl install timezonedb \
-    && docker-php-ext-enable timezonedb
+# Install PHP extensions (use Alpine packages to avoid PECL REST fetch issues)
+RUN apk add --no-cache \
+        php83-pecl-redis \
+        php83-pecl-timezonedb \
+    && docker-php-ext-enable redis timezonedb
 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd
