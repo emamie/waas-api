@@ -36,6 +36,9 @@
         },
         "files": [
             "src/Helpers/helpers.php"
+        ],
+        "classmap": [
+            "database/seeders"
         ]
     },
     "autoload-dev": {
