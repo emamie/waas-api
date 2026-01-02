@@ -48,8 +48,11 @@ class Site extends Model
         'site_title',
         'logo',
         'primary_color',
+        'primary_complementary_color',
         'secondary_color',
+        'secondary_complementary_color',
         'whatsapp_number',
+        'admin_mobile',
         'is_main_domain',
     ];
 

@@ -20,8 +20,10 @@ class ExtractBearerToken
         $authHeader = $request->header('Authorization');
         
         if ($authHeader && preg_match('/Bearer\s+(.*)$/i', $authHeader, $matches)) {
+            // Extract token and remove quotes if present
+            $token = trim($matches[1], '"\'');
             // Add token to request attributes so controllers can access it
-            $request->attributes->set('bearer_token', $matches[1]);
+            $request->attributes->set('bearer_token', $token);
         } else {
             $request->attributes->set('bearer_token', null);
         }

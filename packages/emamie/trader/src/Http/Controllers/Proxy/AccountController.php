@@ -6,11 +6,13 @@ use Emamie\Trader\Classes\ApiResponseClass;
 use Emamie\Trader\Http\Controllers\Controller;
 use Emamie\Trader\Services\Contracts\OtoTraderApiServiceInterface;
 use Emamie\Trader\Services\Contracts\MessageWaySmsServiceInterface;
+use Emamie\Trader\Models\Site;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Log;
 use Exception;
+use Firebase\JWT\JWT;
 
 class AccountController extends Controller
 {
@@ -163,7 +165,74 @@ class AccountController extends Controller
             // Delete the Redis key after successful login attempt
             Redis::del($redisKey);
 
-            return response()->json($response->json(), $response->status());
+            $responseBody = trim($response->body());
+            $statusCode = $response->status();
+
+            // If login was successful, responseBody is the JWT token itself (as string)
+            // If it's not a string or empty, it means an error occurred
+            if ($statusCode === 200 && is_string($responseBody) && !empty($responseBody)) {
+                try {
+                    // Extract mobile from username sent by user
+                    $mobile = null;
+                    if ($username && function_exists('fixMobile')) {
+                        $mobile = fixMobile($username);
+                    } elseif ($username) {
+                        // Fallback: try to normalize mobile format manually
+                        $mobile = $this->normalizeMobile($username);
+                    }
+                    
+                    if ($mobile) {
+                        // Get current host
+                        $currentHost = $request->getHost();
+                        $currentPort = $request->getPort();
+                        $currentDomain = $currentHost . ($currentPort && !in_array($currentPort, [80, 443]) ? ':' . $currentPort : '');
+                        
+                        // Check if mobile matches any site admin mobile
+                        // Compare mobile in normalized format (handle both 09xxxxxxxxx and 989xxxxxxxxx formats)
+                        $site = $this->findSiteByAdminMobile($mobile);
+                        
+                        if ($site) {
+                            // Verify that current host matches site domain
+                            if ($site->domain !== $currentDomain) {
+                                Log::warning('Domain mismatch in LoginTwoFactor', [
+                                    'site_domain' => $site->domain,
+                                    'current_domain' => $currentDomain,
+                                    'mobile' => $mobile,
+                                ]);
+                                // Return error if domain doesn't match
+                                return ApiResponseClass::sendResponse([], 'دامنه درخواست با دامنه سایت ثبت شده مطابقت ندارد.', 403);
+                            }
+                            
+                            // Store JWT in Redis as admin session
+                            $sessionKey = "admin_session:{$site->id}";
+                            // Store JWT with expiration (default 24 hours = 86400 seconds)
+                            // Remove quotes from token if present
+                            $tokenToStore = trim($responseBody, '"\'');
+                            $ttl = config('trader.admin_session_ttl', 86400);
+                            Redis::setex($sessionKey, $ttl, $tokenToStore);
+                            
+                            Log::info('Admin session stored in Redis', [
+                                'site_id' => $site->id,
+                                'mobile' => $mobile,
+                                'username' => $username,
+                                'session_key' => $sessionKey,
+                                'domain' => $currentDomain,
+                            ]);
+                        }
+                    }
+                } catch (Exception $e) {
+                    // Log error but don't fail the request
+                    Log::warning('Failed to store admin session', [
+                        'error' => $e->getMessage(),
+                        'username' => $username,
+                    ]);
+                }
+            }
+
+            // Return the response body as-is (it's the JWT token string)
+            // Create JsonResponse with the token string as JSON-encoded string
+            // The token will be returned as a JSON string value (quoted)
+            return new JsonResponse($responseBody, $statusCode);
         } catch (Exception $e) {
             return ApiResponseClass::sendResponse([], $e->getMessage(), 500);
         }
@@ -199,7 +268,82 @@ class AccountController extends Controller
                 $token
             );
 
-            return response()->json($response->json(), $response->status());
+            $responseData = $response->json();
+            $statusCode = $response->status();
+
+            // Check if user is admin (has active session in Redis)
+            $isAdmin = false;
+            if ($token && $responseData !== null) {
+                try {
+                    // Extract mobile from GetProfile response data
+                    $mobile = null;
+                    
+                    // Try different possible field names for mobile in response
+                    if (is_array($responseData)) {
+                        $mobile = $responseData['mobile'] ?? $responseData['phone'] ?? $responseData['userName'] ?? $responseData['username'] ?? null;
+                    } elseif (is_object($responseData)) {
+                        $mobile = $responseData->mobile ?? $responseData->phone ?? $responseData->userName ?? $responseData->username ?? null;
+                    }
+                    
+                    // Normalize mobile format
+                    if ($mobile && function_exists('fixMobile')) {
+                        $mobile = fixMobile($mobile);
+                    } elseif ($mobile) {
+                        $mobile = $this->normalizeMobile($mobile);
+                    }
+                    
+                    if ($mobile) {
+                        // Get current host
+                        $currentHost = $request->getHost();
+                        $currentPort = $request->getPort();
+                        $currentDomain = $currentHost . ($currentPort && !in_array($currentPort, [80, 443]) ? ':' . $currentPort : '');
+                        
+                        // Check if mobile matches any site admin mobile
+                        // Compare mobile in normalized format (handle both 09xxxxxxxxx and 989xxxxxxxxx formats)
+                        $site = $this->findSiteByAdminMobile($mobile);
+                        
+                        if ($site) {
+                            // Verify that current host matches site domain
+                            if ($site->domain !== $currentDomain) {
+                                Log::warning('Domain mismatch in GetProfile', [
+                                    'site_domain' => $site->domain,
+                                    'current_domain' => $currentDomain,
+                                    'mobile' => $mobile,
+                                ]);
+                                // Don't set is_admin if domain doesn't match, but don't fail the request
+                                // The user is not admin if domain doesn't match
+                            } else {
+                                // Check if active session exists in Redis
+                                $sessionKey = "admin_session:{$site->id}";
+                                $sessionToken = Redis::get($sessionKey);
+                                
+                                // Normalize tokens by removing quotes for comparison
+                                $normalizedToken = trim($token ?? '', '"\'');
+                                $normalizedSessionToken = trim($sessionToken ?? '', '"\'');
+                                
+                                // User is admin if session exists and matches current token
+                                if ($normalizedSessionToken && $normalizedSessionToken === $normalizedToken) {
+                                    $isAdmin = true;
+                                }
+                            }
+                        }
+                    }
+                } catch (Exception $e) {
+                    // Log error but don't fail the request
+                    Log::warning('Failed to check admin status in GetProfile', [
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+            }
+
+            // Add is_admin field to response if it's an array or object
+            if (is_array($responseData)) {
+                $responseData['is_admin'] = $isAdmin;
+            } elseif (is_object($responseData)) {
+                $responseData->is_admin = $isAdmin;
+            }
+
+            return response()->json($responseData, $statusCode);
         } catch (Exception $e) {
             return ApiResponseClass::sendResponse([], $e->getMessage(), 500);
         }
@@ -295,5 +439,111 @@ class AccountController extends Controller
             return ApiResponseClass::sendResponse([], $e->getMessage(), 500);
         }
     }
+
+    /**
+     * Normalize mobile number format
+     */
+    private function normalizeMobile(string $mobile): ?string
+    {
+        // Remove any non-digit characters except +
+        $mobile = preg_replace('/[^\d+]/', '', $mobile);
+        
+        // Pattern to match Iranian mobile numbers
+        $pattern = '/(\+98|0)?9\d{9}/';
+        $matches = [];
+        
+        if (preg_match($pattern, $mobile, $matches)) {
+            // Return in format: 09xxxxxxxxx
+            return '0' . substr($matches[0], -10);
+        }
+        
+        return null;
+    }
+
+    /**
+     * Normalize mobile to 09xxxxxxxxx format (handles 989xxxxxxxxx, 09xxxxxxxxx, 9xxxxxxxxx)
+     */
+    private function normalizeMobileTo09(string $mobile): ?string
+    {
+        if (!$mobile) {
+            return null;
+        }
+        
+        // Remove any non-digit characters
+        $mobile = preg_replace('/[^\d]/', '', $mobile);
+        
+        // If starts with 989, remove 98 and add 0
+        if (strlen($mobile) === 12 && strpos($mobile, '989') === 0) {
+            return '0' . substr($mobile, 2);
+        }
+        
+        // If starts with 98, remove 98 and add 0
+        if (strlen($mobile) === 12 && strpos($mobile, '98') === 0) {
+            return '0' . substr($mobile, 2);
+        }
+        
+        // If starts with 09, return as is
+        if (strpos($mobile, '09') === 0 && strlen($mobile) === 11) {
+            return $mobile;
+        }
+        
+        // If starts with 9 and has 10 digits, add 0
+        if (strpos($mobile, '9') === 0 && strlen($mobile) === 10) {
+            return '0' . $mobile;
+        }
+        
+        // Try fixMobile as fallback
+        if (function_exists('fixMobile')) {
+            return fixMobile($mobile);
+        }
+        
+        return $this->normalizeMobile($mobile);
+    }
+
+    /**
+     * Find site by admin mobile (handles both 09xxxxxxxxx and 989xxxxxxxxx formats)
+     */
+    private function findSiteByAdminMobile(string $mobile): ?Site
+    {
+        // Normalize the input mobile to 09xxxxxxxxx format
+        $normalizedMobile = $this->normalizeMobileTo09($mobile);
+        
+        if (!$normalizedMobile) {
+            return null;
+        }
+        
+        // Try direct match first with normalized mobile
+        $site = Site::where('admin_mobile', $normalizedMobile)->first();
+        if ($site) {
+            return $site;
+        }
+        
+        // Try matching with original mobile format
+        $site = Site::where('admin_mobile', $mobile)->first();
+        if ($site) {
+            return $site;
+        }
+        
+        // Try matching by normalizing database mobile values
+        $sites = Site::whereNotNull('admin_mobile')->get();
+        
+        foreach ($sites as $siteItem) {
+            $dbMobile = $siteItem->admin_mobile;
+            if (!$dbMobile) {
+                continue;
+            }
+            
+            // Normalize database mobile to 09xxxxxxxxx format
+            $normalizedDbMobile = $this->normalizeMobileTo09($dbMobile);
+            
+            // Compare normalized values
+            if ($normalizedDbMobile === $normalizedMobile || $dbMobile === $normalizedMobile || $normalizedDbMobile === $mobile) {
+                return $siteItem;
+            }
+        }
+        
+        return null;
+    }
+
 }
 

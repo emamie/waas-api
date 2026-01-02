@@ -295,6 +295,14 @@ Route::prefix('app')->group(function() {
     });
 });
 
+// Site management route (without trader prefix)
+use Emamie\Trader\Http\Controllers\SiteController;
+use Emamie\Trader\Http\Middleware\AuthorizeSiteOwner;
+
+Route::post('/api/v1/site/update', [SiteController::class, 'update'])
+    ->middleware([AuthorizeSiteOwner::class])
+    ->name('site.update');
+
 // legacy routes
 Route::prefix('api/auth')->group(function() {
 

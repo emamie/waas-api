@@ -57,5 +57,15 @@ return [
             'otp_pattern' => env('SMS_OTP_PATTERN', null),
         ],
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Session Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configuration for admin session storage in Redis
+    |
+    */
+    'admin_session_ttl' => env('TRADER_ADMIN_SESSION_TTL', 86400*300), // 30days in seconds
 ];
 
