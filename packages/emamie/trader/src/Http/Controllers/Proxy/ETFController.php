@@ -37,11 +37,14 @@ class ETFController extends Controller
 
     /**
      * Proxy POST /api/ETF/ETFInfo
+     * Supports both authenticated (with token) and unauthenticated (without token) requests
      */
     public function etfInfo(Request $request): JsonResponse
     {
         try {
             $token = $request->attributes->get('bearer_token');
+            
+            // If token exists, send it to the API; otherwise, call without token
             $response = $this->apiService->post(
                 '/api/ETF/ETFInfo',
                 $request->all(),
