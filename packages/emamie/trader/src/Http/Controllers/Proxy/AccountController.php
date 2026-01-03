@@ -185,7 +185,7 @@ class AccountController extends Controller
                         // Get current host
                         $currentHost = $request->getHost();
                         $currentPort = $request->getPort();
-                        $currentDomain = $currentHost . ($currentPort && !in_array($currentPort, [80, 443]) ? ':' . $currentPort : '');
+                        $currentDomain = $currentHost;
                         
                         // Check if mobile matches any site admin mobile
                         // Compare mobile in normalized format (handle both 09xxxxxxxxx and 989xxxxxxxxx formats)
@@ -200,24 +200,25 @@ class AccountController extends Controller
                                     'mobile' => $mobile,
                                 ]);
                                 // Return error if domain doesn't match
-                                return ApiResponseClass::sendResponse([], 'دامنه درخواست با دامنه سایت ثبت شده مطابقت ندارد.', 403);
+                                //return ApiResponseClass::sendResponse([], 'دامنه درخواست با دامنه سایت ثبت شده مطابقت ندارد.', 403);
+                            } else {
+                            
+                                // Store JWT in Redis as admin session
+                                $sessionKey = "admin_session:{$site->id}";
+                                // Store JWT with expiration (default 24 hours = 86400 seconds)
+                                // Remove quotes from token if present
+                                $tokenToStore = trim($responseBody, '"\'');
+                                $ttl = config('trader.admin_session_ttl', 86400);
+                                Redis::setex($sessionKey, $ttl, $tokenToStore);
+                                
+                                Log::info('Admin session stored in Redis', [
+                                    'site_id' => $site->id,
+                                    'mobile' => $mobile,
+                                    'username' => $username,
+                                    'session_key' => $sessionKey,
+                                    'domain' => $currentDomain,
+                                ]);
                             }
-                            
-                            // Store JWT in Redis as admin session
-                            $sessionKey = "admin_session:{$site->id}";
-                            // Store JWT with expiration (default 24 hours = 86400 seconds)
-                            // Remove quotes from token if present
-                            $tokenToStore = trim($responseBody, '"\'');
-                            $ttl = config('trader.admin_session_ttl', 86400);
-                            Redis::setex($sessionKey, $ttl, $tokenToStore);
-                            
-                            Log::info('Admin session stored in Redis', [
-                                'site_id' => $site->id,
-                                'mobile' => $mobile,
-                                'username' => $username,
-                                'session_key' => $sessionKey,
-                                'domain' => $currentDomain,
-                            ]);
                         }
                     }
                 } catch (Exception $e) {

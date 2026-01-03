@@ -130,7 +130,7 @@ class AuthorizeSiteOwner
             // Verify that current host matches site domain
             $currentHost = $request->getHost();
             $currentPort = $request->getPort();
-            $currentDomain = $currentHost . ($currentPort && !in_array($currentPort, [80, 443]) ? ':' . $currentPort : '');
+            $currentDomain = $currentHost;
             
             if ($site->domain !== $currentDomain) {
                 throw new HttpException(403, 'دامنه درخواست با دامنه سایت ثبت شده مطابقت ندارد.');
