@@ -11,6 +11,6 @@ return [
     */
 
     'version' => '1.0.0',
-    'api_prefix' => 'api/waas/v1',
+    'api_prefix' => 'api/waas',
 ];
 

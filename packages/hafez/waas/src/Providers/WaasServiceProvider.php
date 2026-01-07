@@ -48,7 +48,7 @@ class WaasServiceProvider extends ServiceProvider
 
         // Load API routes
         Route::middleware(['api'])
-            ->prefix('api/waas/v1')
+            ->prefix('api/waas')
             ->group(__DIR__ . '/../../routes/api.php');
     }
 }
