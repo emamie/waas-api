@@ -4,6 +4,7 @@ namespace Emamie\Trader\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Route;
+use App\Traits\HasPackageDomainRouting;
 use Emamie\Trader\Repositories\Contracts\TraderRepositoryInterface;
 use Emamie\Trader\Repositories\TraderRepository;
 use Emamie\Trader\Services\Contracts\TraderServiceInterface;
@@ -16,6 +17,8 @@ use Emamie\Trader\Http\Middleware\SetRlsContext;
 
 class TraderServiceProvider extends ServiceProvider
 {
+    use HasPackageDomainRouting;
+
     /**
      * Register any application services.
      */
@@ -79,6 +82,11 @@ class TraderServiceProvider extends ServiceProvider
      */
     protected function loadRoutes(): void
     {
+        // Check if this package should load routes based on active package configuration
+        if (!$this->shouldLoadRoutes('emamie/trader')) {
+            return;
+        }
+
         // Apply RLS middleware to all trader routes
         Route::middleware(['api', SetRlsContext::class])
             ->prefix('api/trader/v1')
