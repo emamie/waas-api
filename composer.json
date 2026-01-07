@@ -9,6 +9,7 @@
         "bensampo/laravel-enum": "^6.11",
         "emamie/trader": "@dev",
         "firebase/php-jwt": "^6.10",
+        "hafez/waas": "@dev",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.9",
@@ -30,6 +31,10 @@
         {
             "type": "path",
             "url": "./packages/emamie/trader"
+        },
+        {
+            "type": "path",
+            "url": "./packages/hafez/waas"
         }
     ],
     "autoload": {
@@ -37,7 +42,8 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/",
-            "Emamie\\Trader\\": "packages/emamie/trader/src/"
+            "Emamie\\Trader\\": "packages/emamie/trader/src/",
+            "Hafez\\Waas\\": "packages/hafez/waas/src/"
         },
         "classmap": [
             "packages/emamie/trader/database/seeders"

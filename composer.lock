@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "82f08098fd19e4c2b7ffdf3f90ae84bf",
+    "content-hash": "5c93cfaa0156b8cc11637501e32c895b",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -821,7 +821,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/emamie/trader",
-                "reference": "01beb50fa11bc6985741ae95c51b8258e07009d8"
+                "reference": "ef26359c24363b757c55c539983860674912e1c1"
             },
             "require": {
                 "bensampo/laravel-enum": "^6.11",
@@ -851,6 +851,9 @@
                 },
                 "files": [
                     "src/Helpers/helpers.php"
+                ],
+                "classmap": [
+                    "database/seeders"
                 ]
             },
             "autoload-dev": {
@@ -1485,6 +1488,67 @@
                 }
             ],
             "time": "2025-08-22T14:27:06+00:00"
+        },
+        {
+            "name": "hafez/waas",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "./packages/hafez/waas",
+                "reference": "712dbd8befa09816ed551a99d68834b97d219edb"
+            },
+            "require": {
+                "illuminate/database": "^12.0",
+                "illuminate/http": "^12.0",
+                "illuminate/routing": "^12.0",
+                "illuminate/support": "^12.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.13",
+                "orchestra/testbench": "^10.0",
+                "phpunit/phpunit": "^11.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Hafez\\Waas\\Providers\\WaasServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Hafez\\Waas\\": "src/"
+                },
+                "files": [
+                    "src/Helpers/helpers.php"
+                ]
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Hafez\\Waas\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Hafez",
+                    "email": "info@hafez.com"
+                }
+            ],
+            "description": "A Laravel 12 package for WAAS (Website as a Service) functionality with API support",
+            "keywords": [
+                "api",
+                "laravel",
+                "laravel-package",
+                "waas"
+            ],
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "jean85/pretty-package-versions",
@@ -10077,7 +10141,8 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "emamie/trader": 20
+        "emamie/trader": 20,
+        "hafez/waas": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
