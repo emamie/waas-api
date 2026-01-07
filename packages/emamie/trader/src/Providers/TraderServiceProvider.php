@@ -89,7 +89,7 @@ class TraderServiceProvider extends ServiceProvider
 
         // Apply RLS middleware to all trader routes
         Route::middleware(['api', SetRlsContext::class])
-            ->prefix('api/trader/v1')
+            ->prefix('api/trader')
             ->group(__DIR__ . '/../../routes/api.php');
 
         // Site info route with custom path
