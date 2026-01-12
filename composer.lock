@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5c93cfaa0156b8cc11637501e32c895b",
+    "content-hash": "44260a72908bd1ea22773d88a87b7425",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -816,6 +816,67 @@
             "time": "2025-03-06T22:45:56+00:00"
         },
         {
+            "name": "emamie/base",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "./packages/emamie/base",
+                "reference": "67e8f55a9c0a7d5c8ce75f6b30273a231f76b722"
+            },
+            "require": {
+                "firebase/php-jwt": "^6.10",
+                "illuminate/database": "^12.0",
+                "illuminate/http": "^12.0",
+                "illuminate/routing": "^12.0",
+                "illuminate/support": "^12.0",
+                "php": "^8.2",
+                "zircote/swagger-php": "^4.10"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.13",
+                "orchestra/testbench": "^10.0",
+                "phpunit/phpunit": "^11.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Emamie\\Base\\Providers\\BaseServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Emamie\\Base\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Emamie\\Base\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Emamie",
+                    "email": "info@emamie.com"
+                }
+            ],
+            "description": "Base package for Laravel 12 with shared libraries and services (auth, utilities, etc.) used across all packages",
+            "keywords": [
+                "base",
+                "laravel",
+                "laravel-package",
+                "shared",
+                "utilities"
+            ],
+            "transport-options": {
+                "relative": true
+            }
+        },
+        {
             "name": "emamie/trader",
             "version": "dev-main",
             "dist": {
@@ -1495,7 +1556,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/hafez/waas",
-                "reference": "712dbd8befa09816ed551a99d68834b97d219edb"
+                "reference": "c718c3b969d3d766315440207ca02089d88864ad"
             },
             "require": {
                 "illuminate/database": "^12.0",
@@ -1519,7 +1580,8 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Hafez\\Waas\\": "src/"
+                    "Hafez\\Waas\\": "src/",
+                    "Hafez\\Waas\\Database\\Seeders\\": "database/seeders/"
                 },
                 "files": [
                     "src/Helpers/helpers.php"
@@ -10141,6 +10203,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "emamie/base": 20,
         "emamie/trader": 20,
         "hafez/waas": 20
     },

@@ -32,16 +32,21 @@ This package uses domain-based routing during development. It's configured to be
 
 3. Access the API:
    ```
-   http://api.waas.local:8000/api/waas/v1/app/v1/info
+   http://api.waas.local:8000/api/waas/app/v1/info
    ```
 
 ## API Routes
 
-All API routes are prefixed with `api/waas/v1`.
+All API routes are prefixed with `api/waas`.
 
 ### Available Endpoints
 
-- `GET /api/waas/v1/app/v1/info` - Get WAAS API information
+- `GET /api/waas/app/v1/info` - Get WAAS API information
+- `GET /api/waas/admin/v1/customers` - List customers (Admin)
+- `POST /api/waas/admin/v1/customers` - Create customer (Admin)
+- `GET /api/waas/admin/v1/customers/{id}` - Get customer details (Admin)
+- `PUT /api/waas/admin/v1/customers/{id}` - Update customer (Admin)
+- `DELETE /api/waas/admin/v1/customers/{id}` - Delete customer (Admin)
 
 ## Structure
 

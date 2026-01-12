@@ -44,5 +44,21 @@ class ApiResponseClass
 
         return response()->json($response, $code);
     }
+
+    /**
+     * Throw an exception and return error response
+     *
+     * @param \Exception $exception
+     * @param string $message
+     * @param int $code
+     * @return JsonResponse
+     */
+    public static function throw(\Exception $exception, string $message = '', int $code = 500): JsonResponse
+    {
+        return self::sendError(
+            $message ?: $exception->getMessage(),
+            $code
+        );
+    }
 }
 

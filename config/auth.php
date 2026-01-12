@@ -117,6 +117,19 @@ return [
 
     'password_timeout' => env('WAAS_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Disable Authentication (Local Development Only)
+    |--------------------------------------------------------------------------
+    |
+    | When set to true, authentication will be bypassed for all API endpoints.
+    | This setting ONLY works in non-production environments for security.
+    | Set AUTH_DISABLED=true in your .env file for local development.
+    |
+    */
+
+    'disabled' => env('AUTH_DISABLED', false),
+
     'admin' => [
         // config for sso (clinet)
         'client_id' => env('WAAS_ADMIN_CLIENT_ID'), 

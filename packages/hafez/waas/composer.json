@@ -29,7 +29,8 @@
     },
     "autoload": {
         "psr-4": {
-            "Hafez\\Waas\\": "src/"
+            "Hafez\\Waas\\": "src/",
+            "Hafez\\Waas\\Database\\Seeders\\": "database/seeders/"
         },
         "files": [
             "src/Helpers/helpers.php"

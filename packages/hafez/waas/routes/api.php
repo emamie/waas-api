@@ -9,7 +9,11 @@ use Hafez\Waas\Http\Controllers\App\V1\InfoController;
 |--------------------------------------------------------------------------
 |
 | Here is where you can register API routes for the WAAS package.
-| These routes are loaded by the WaasServiceProvider.
+| These routes are loaded by the WaasServiceProvider with 'api/waas' prefix.
+|
+| Final route structure:
+| - App routes: /api/waas/app/v1/*
+| - Admin routes: /api/waas/admin/v1/* (registered in WaasServiceProvider with api/waas prefix)
 |
 */
 

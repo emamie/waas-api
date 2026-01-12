@@ -7,7 +7,9 @@
     "require": {
         "php": "^8.2",
         "bensampo/laravel-enum": "^6.11",
+        "emamie/base": "@dev",
         "emamie/trader": "@dev",
+        "emamie/storage": "@dev",
         "firebase/php-jwt": "^6.10",
         "hafez/waas": "@dev",
         "laravel/framework": "^12.0",
@@ -30,7 +32,15 @@
     "repositories": [
         {
             "type": "path",
+            "url": "./packages/emamie/base"
+        },
+        {
+            "type": "path",
             "url": "./packages/emamie/trader"
+        },
+        {
+            "type": "path",
+            "url": "./packages/emamie/storage"
         },
         {
             "type": "path",
@@ -39,10 +49,13 @@
     ],
     "autoload": {
         "psr-4": {
+            "App\\OpenApi\\": "OpenApi/",
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/",
+            "Emamie\\Base\\": "packages/emamie/base/src/",
             "Emamie\\Trader\\": "packages/emamie/trader/src/",
+            "Emamie\\Storage\\": "packages/emamie/storage/src/",
             "Hafez\\Waas\\": "packages/hafez/waas/src/"
         },
         "classmap": [

@@ -4,7 +4,7 @@ namespace Emamie\Trader\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Route;
-use App\Traits\HasPackageDomainRouting;
+use Emamie\Base\Traits\HasPackageDomainRouting;
 use Emamie\Trader\Repositories\Contracts\TraderRepositoryInterface;
 use Emamie\Trader\Repositories\TraderRepository;
 use Emamie\Trader\Services\Contracts\TraderServiceInterface;
