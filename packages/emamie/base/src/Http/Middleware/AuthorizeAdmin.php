@@ -27,9 +27,9 @@ class AuthorizeAdmin {
             //We can get scope from $payload['scope']
 
         }catch (HttpException $e) {
-            return ApiResponse::error(code: $e->getStatusCode(), message: [$e->getMessage()]);
+            return ApiResponse::error(code: $e->getStatusCode(), errors: [$e->getMessage()], message: $e->getMessage());
         } catch (\Exception $e) {
-            return ApiResponse::error(code: 401, message: [$e->getMessage()]);
+            return ApiResponse::error(code: 401, errors: [$e->getMessage()], message: 'خطا در احراز هویت');
         }
 
         //Token is Valid:

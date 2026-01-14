@@ -167,11 +167,11 @@ class TradeController extends Controller
             $validator = $this->validateRequest();
 
             if ($validator->fails()) {
-                return ApiResponseClass::sendResponse(
-                    $validator->errors(),
-                    'Validation failed',
-                    422
-                );
+                $errors = [];
+                foreach ($validator->errors()->all() as $error) {
+                    $errors[] = $error;
+                }
+                return ApiResponseClass::sendError('خطا در اعتبارسنجی داده‌ها', 422, $errors);
             }
 
             $this->form['user_id'] = auth()->id();
@@ -186,7 +186,7 @@ class TradeController extends Controller
                 'Trade created successfully'
             );
         } catch (Exception $e) {
-            return ApiResponseClass::sendResponse([], $e->getMessage(), 500);
+            return ApiResponseClass::sendError($e->getMessage(), 500);
         }
     }
 

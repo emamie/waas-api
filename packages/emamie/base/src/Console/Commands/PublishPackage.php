@@ -259,6 +259,13 @@ class PublishPackage extends Command
                 if (!empty(trim($output))) {
                     $this->line($output);
                 }
+
+                // Delete published migrations after successful execution
+                if (File::exists($publishedPath)) {
+                    $this->info("Cleaning up published migrations...");
+                    File::deleteDirectory($publishedPath);
+                }
+
                 return true;
             }
 

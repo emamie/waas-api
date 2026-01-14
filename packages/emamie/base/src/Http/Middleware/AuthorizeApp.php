@@ -43,15 +43,15 @@ class AuthorizeApp {
 
             // If user is not found, return an unauthorized response
             if (!$user) {
-                return ApiResponse::error(code: 401, message: ['User not found']);
+                return ApiResponse::error(code: 401, errors: ['User not found'], message: 'کاربر یافت نشد');
             }
 
             $request->attributes->set('waas_user', $user);
 
         }catch (HttpException $e) {
-            return ApiResponse::error(code: $e->getStatusCode(), message: [$e->getMessage()]);
+            return ApiResponse::error(code: $e->getStatusCode(), errors: [$e->getMessage()], message: $e->getMessage());
         } catch (\Exception $e) {
-            return ApiResponse::error(code: 401, message: [$e->getMessage()]);
+            return ApiResponse::error(code: 401, errors: [$e->getMessage()], message: 'خطا در احراز هویت');
         }
 
         //Token is Valid:
