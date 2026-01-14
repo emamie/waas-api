@@ -109,7 +109,7 @@ class RoleInGroupController extends Controller {
             $roles = $this->roleInGroupRepository->getAllRoles($request);
             return ApiResponseClass::sendResponse(RoleInGroupResource::collection($roles));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -146,7 +146,7 @@ class RoleInGroupController extends Controller {
             $role = $this->roleInGroupRepository->getOrFailRoleById($role_id);
             return ApiResponseClass::sendResponse(new RoleInGroupResource($role));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -173,7 +173,7 @@ class RoleInGroupController extends Controller {
         try {
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -204,7 +204,7 @@ class RoleInGroupController extends Controller {
             $this->role_id = $role_id;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -237,7 +237,7 @@ class RoleInGroupController extends Controller {
             $this->roleInGroupRepository->deleteRole($role_id);
             return ApiResponseClass::sendResponse([], '', 200);
         }catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 

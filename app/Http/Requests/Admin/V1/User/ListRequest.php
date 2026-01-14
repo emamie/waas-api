@@ -101,10 +101,16 @@ class ListRequest extends FormRequest
      */
     public function failedValidation(Validator $validator)
     {
+        $errors = [];
+        foreach ($validator->errors()->all() as $error) {
+            $errors[] = $error;
+        }
+        
         throw new HttpResponseException(response()->json([
             'status' => 'error',
-            'message' => 'Validation errors',
-            'data' => $validator->errors()
+            'code' => 422,
+            'message' => 'خطا در اعتبارسنجی داده‌ها',
+            'errors' => $errors
         ], 200));
     }
 

@@ -88,7 +88,7 @@ class TransferController extends Controller {
 
         } catch (Exception $exception) {
 
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
 
         }
     }
@@ -133,7 +133,7 @@ class TransferController extends Controller {
 
         } catch (Exception $exception) {
 
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
 
         }
     }
@@ -188,7 +188,7 @@ class TransferController extends Controller {
 
         } catch (Exception $exception) {
 
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
             
         }
     }
@@ -244,7 +244,7 @@ class TransferController extends Controller {
 
         } catch (Exception $exception) {
 
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
             
         }
     }

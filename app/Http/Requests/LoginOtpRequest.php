@@ -35,11 +35,17 @@ class LoginOtpRequest extends FormRequest
 
     public function failedValidation(Validator $validator)
     {
+        $errors = [];
+        foreach ($validator->errors()->all() as $error) {
+            $errors[] = $error;
+        }
+        
         throw new HttpResponseException(response()->json([
-            'success'   => false,
-            'message'   => 'Validation errors',
-            'data'      => $validator->errors()
-        ]), 200);
+            'status' => 'error',
+            'code' => 422,
+            'message' => 'خطا در اعتبارسنجی داده‌ها',
+            'errors' => $errors
+        ], 200));
     }
 
     protected function prepareForValidation()

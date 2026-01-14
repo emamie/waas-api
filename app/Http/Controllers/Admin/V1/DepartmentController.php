@@ -116,7 +116,7 @@ class DepartmentController extends Controller {
             $departments = $this->departmentRepository->getAllDepartments($request, $channel_id);
             return ApiResponseClass::sendResponse(DepartmentResource::collection($departments));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -160,7 +160,7 @@ class DepartmentController extends Controller {
             $department = $this->departmentRepository->getOrFailDepartmentById($department_id, $channel_id);
             return ApiResponseClass::sendResponse(new DepartmentResource($department));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -187,7 +187,7 @@ class DepartmentController extends Controller {
             $this->channel_id = $channel_id;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -218,7 +218,7 @@ class DepartmentController extends Controller {
             $this->department_id = $department_id;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -245,7 +245,7 @@ class DepartmentController extends Controller {
             $this->departmentRepository->deleteDepartment($department_id, $channel_id);
             return ApiResponseClass::sendResponse([], '', 200);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 

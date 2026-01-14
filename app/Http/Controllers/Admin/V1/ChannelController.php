@@ -102,7 +102,7 @@ class ChannelController extends Controller {
             $channels = $this->channelRepository->getAllChannels($request);
             return ApiResponseClass::sendResponse(ChannelResource::collection($channels));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -139,7 +139,7 @@ class ChannelController extends Controller {
             $channel = $this->channelRepository->getOrFailChannelById($channel_id);
             return ApiResponseClass::sendResponse(new ChannelResource($channel));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -166,7 +166,7 @@ class ChannelController extends Controller {
         try {
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -197,7 +197,7 @@ class ChannelController extends Controller {
             $this->channel_id = $channel_id;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -222,7 +222,7 @@ class ChannelController extends Controller {
             $this->channelRepository->deleteChannel($channel_id);
             return ApiResponseClass::sendResponse([], '', 200);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 

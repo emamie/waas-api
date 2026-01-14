@@ -12,31 +12,42 @@ class ApiResponse {
 
         return response()->json([
             'status' => 'success',
+            'code' => $code,
             'data' => [...$data],
-        ], $code);
+        ], 200);
     }
 
     public static function success_paginated(array $data, LengthAwarePaginator $paginator, ?int $code=200): JsonResponse {
 
         return response()->json([
             'status' => 'success',
+            'code' => $code,
             'data' => [...$data],
             ...get_pagination_info($paginator)
-        ], $code);
+        ], 200);
     }
 
-    public static function error(int $code, ?array $message=null): JsonResponse {
+    public static function error(int $code, ?array $errors=null, ?string $message=null): JsonResponse {
 
-        if ($code===404 && is_null($message)) $message = ['رکورد مورد نظر یافت نشد'];
-        // if ($code===500 && is_null($message)) $message = ['متاسفانه در انجام فرایند مورد نظر مشکل ناشناخته‌ای بوجود آمد و علمیات ناموفق بود.'];
+        if ($code === 404 && is_null($errors)) {
+            $errors = ['رکورد مورد نظر یافت نشد'];
+            $message = $message ?: 'رکورد مورد نظر یافت نشد';
+        }
+        
+        if (is_null($message)) {
+            $message = 'خطایی رخ داده است';
+        }
+        
+        if (is_null($errors)) {
+            $errors = [$message];
+        }
 
         return response()->json([
             'status' => 'error',
-            'error' => [
-                'code' => $code,
-                'message' => $message,
-            ],
-        ], $code);
+            'code' => $code,
+            'message' => $message,
+            'errors' => $errors,
+        ], 200);
     }
 
     public static function noContent(): Response {

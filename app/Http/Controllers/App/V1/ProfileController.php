@@ -179,7 +179,7 @@ class ProfileController extends Controller {
 
         } catch (Exception $exception) {
 
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
             
         }
     }
@@ -196,7 +196,11 @@ class ProfileController extends Controller {
                 $this->prepare_form_data($request);
                 $validator = $this->validate_request();
                 if ($validator->fails()) {
-                    return response()->json(['status' => 'error', 'messages' => $validator->errors()], 400);
+                    $errors = [];
+                    foreach ($validator->errors()->all() as $error) {
+                        $errors[] = $error;
+                    }
+                    return ApiResponseClass::sendError('خطا در اعتبارسنجی داده‌ها', 422, $errors);
                 }
                 $this->form['mobile'] = $request->gprofile['mobile'];
                 $this->form['status'] = UserStatusEnum::Active;
@@ -428,14 +432,14 @@ class ProfileController extends Controller {
         $profile = $this->userRepository->getUserByMobile($request->gprofile['mobile']);
 
         if ($profile) {
-            return response()->json(['status' => 'error', 'messages' => "اتصال به پروفایل کاربری قبلا انجام شده است"], 400);
+            return ApiResponseClass::sendError('اتصال به پروفایل کاربری قبلا انجام شده است', 400);
         }
 
         $token = "";
         $profile = $this->userRepository->getJoinUser($code, $mobile);
 
         if(!$profile) {
-            return response()->json(['status' => 'error', 'messages' => "اطلاعات عضو یافت نشد"], 400);
+            return ApiResponseClass::sendError('اطلاعات عضو یافت نشد', 400);
         }
 
         $profile->mobile = $request->gprofile['mobile'];

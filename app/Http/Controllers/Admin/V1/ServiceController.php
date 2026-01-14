@@ -114,7 +114,7 @@ class ServiceController extends Controller {
             $services = $this->serviceRepository->getAllServices($request);
             return ApiResponseClass::sendResponse(ServiceResource::collection($services));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -163,7 +163,7 @@ class ServiceController extends Controller {
             $service = $this->serviceRepository->getOrFailServiceById($service_id);
             return ApiResponseClass::sendResponse(new ServiceResource($service));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -197,7 +197,7 @@ class ServiceController extends Controller {
         try {
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -235,7 +235,7 @@ class ServiceController extends Controller {
             $this->service_id = $service_id;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -260,7 +260,7 @@ class ServiceController extends Controller {
             $this->serviceRepository->deleteService($service_id);
             return ApiResponseClass::sendResponse([], '', 200);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 

@@ -114,7 +114,7 @@ class AdminController extends Controller {
             $admins = $this->adminRepository->getAllAdmins($request);
             return ApiResponseClass::sendResponse(AdminResource::collection($admins));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)((int)($exception->getCode() ?: 500)));
         }
     }
 
@@ -162,7 +162,7 @@ class AdminController extends Controller {
             $admin = $this->adminRepository->getOrFailAdminById($admin_id);
             return ApiResponseClass::sendResponse(new AdminResource($admin));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -196,7 +196,7 @@ class AdminController extends Controller {
         try {
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)((int)($exception->getCode() ?: 500)));
         }
     }
 
@@ -234,7 +234,7 @@ class AdminController extends Controller {
             $this->admin_id = $admin_id;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)((int)($exception->getCode() ?: 500)));
         }
     }
 
@@ -259,7 +259,7 @@ class AdminController extends Controller {
             $this->adminRepository->deleteAdmin($admin_id);
             return ApiResponseClass::sendResponse([], '', 200);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -527,7 +527,7 @@ class AdminController extends Controller {
             ]);
 
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode() ?: 500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -597,7 +597,7 @@ class AdminController extends Controller {
             ]);
 
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode() ?: 500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 }

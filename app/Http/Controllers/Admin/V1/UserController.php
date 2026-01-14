@@ -553,7 +553,7 @@ class UserController extends Controller {
             $user = $this->userRepository->getOrFailUserWithTrashedById($uuid);
             return ApiResponseClass::sendResponse(new UserResourceDetailed($user));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -667,7 +667,7 @@ class UserController extends Controller {
             $this->user_id = $uuid;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -694,7 +694,7 @@ class UserController extends Controller {
             return response()->noContent();
             return ApiResponseClass::sendResponse([], '', 200);
         }catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -787,7 +787,11 @@ class UserController extends Controller {
             $this->prepare_form_data($request);
             $validator = $this->validate_request();
             if ($validator->fails()) {
-                return response()->json(['status' => 'error', 'messages' => $validator->errors()], 400);
+                $errors = [];
+                foreach ($validator->errors()->all() as $error) {
+                    $errors[] = $error;
+                }
+                return ApiResponseClass::sendError('خطا در اعتبارسنجی داده‌ها', 422, $errors);
             }
             $user = $this->is_edit_mode
                 ? $this->userRepository->updateUser($this->user_id, $this->form)
@@ -795,22 +799,12 @@ class UserController extends Controller {
                 return ApiResponseClass::sendResponse(new UserResourceDetailed($user));
 
         }catch (InvalidUserInfoException $exception) {
-            return response()->json([
-                'status' => 'error',
-                'message' => $exception->getMessage(),
-            ], 400);
+            return ApiResponseClass::sendError($exception->getMessage(), 400);
         }catch (ModelNotFoundException $exception) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'اطلاعات کاربر مورد نظر یافت نشد!',
-            ], 404);
+            return ApiResponseClass::sendError('اطلاعات کاربر مورد نظر یافت نشد!', 404);
         }catch (Exception $exception) {
             Log::error($exception);
-            return response()->json([
-                'status' => 'error',
-                'message' => 'متاسفانه انجام فرایند درخواستی مشکلی بوجود آمد و عملیات ناموفق بود.',
-                'exception' => $exception->getMessage(),
-            ], $exception->getCode()?:500);
+            return ApiResponseClass::sendError('متاسفانه انجام فرایند درخواستی مشکلی بوجود آمد و عملیات ناموفق بود.', $exception->getCode() ?: 500);
         }
 
     }

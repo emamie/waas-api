@@ -120,7 +120,7 @@ class GroupController extends Controller {
                 ...get_pagination_info($groups),
             ]);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -170,7 +170,7 @@ class GroupController extends Controller {
             $group = $this->groupRepository->getOrFailGroupById($group_id);
             return ApiResponseClass::sendResponse(new GroupResourceDetailed($group));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 

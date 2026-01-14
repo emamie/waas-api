@@ -156,7 +156,7 @@ class StatisticsController extends Controller
             $statistics = $this->statisticsService->getDetailedStatistics($project);
             return ApiResponseClass::sendResponse($statistics);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode() ?: 500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -215,7 +215,7 @@ class StatisticsController extends Controller
             $summary = $this->statisticsService->getSummaryStatistics($project);
             return ApiResponseClass::sendResponse($summary);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode() ?: 500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 }

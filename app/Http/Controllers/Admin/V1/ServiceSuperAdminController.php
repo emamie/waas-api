@@ -119,7 +119,7 @@ class ServiceSuperAdminController extends Controller {
             $serviceSuperAdmins = $this->serviceSuperAdminRepository->getAllServiceSuperAdmins($request);
             return ApiResponseClass::sendResponse(ServiceSuperAdminResource::collection($serviceSuperAdmins));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -173,7 +173,7 @@ class ServiceSuperAdminController extends Controller {
             $serviceSuperAdmin = $this->serviceSuperAdminRepository->getOrFailServiceSuperAdminById($super_admin_id);
             return ApiResponseClass::sendResponse(new ServiceSuperAdminResource($serviceSuperAdmin));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -200,7 +200,7 @@ class ServiceSuperAdminController extends Controller {
         try {
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -231,7 +231,7 @@ class ServiceSuperAdminController extends Controller {
             $this->super_admin_id = $super_admin_id;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -256,7 +256,7 @@ class ServiceSuperAdminController extends Controller {
             $this->serviceSuperAdminRepository->deleteServiceSuperAdmin($super_admin_id);
             return ApiResponseClass::sendResponse([], '', 200);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 

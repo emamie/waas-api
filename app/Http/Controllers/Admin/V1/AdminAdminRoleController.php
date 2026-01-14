@@ -168,7 +168,7 @@ class AdminAdminRoleController extends Controller {
             $adminAdminRole = $this->adminAdminRoleRepository->getOrFailAdminAdminRoleById($admin_admin_role_id, $admin_id);
             return ApiResponseClass::sendResponse(new AdminAdminRoleResource($adminAdminRole));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -197,7 +197,7 @@ class AdminAdminRoleController extends Controller {
             $this->admin_id = $admin_id;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -230,7 +230,7 @@ class AdminAdminRoleController extends Controller {
             $this->admin_admin_role_id = $admin_admin_role_id;
             return $this->create_or_update($request);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -257,7 +257,7 @@ class AdminAdminRoleController extends Controller {
             $this->adminAdminRoleRepository->deleteAdminAdminRole($admin_admin_role_id, $admin_id);
             return ApiResponseClass::sendResponse([], '', 200);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -304,7 +304,7 @@ class AdminAdminRoleController extends Controller {
             $admins = $this->adminAdminRoleRepository->getAdminsByRoleUuid($role_uuid);
             return ApiResponseClass::sendResponse($admins);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode()?:500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
