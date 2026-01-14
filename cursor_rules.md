@@ -150,6 +150,19 @@ packages/
 - Repositories: Singular + Repository suffix (e.g., `UserRepository`)
 - Enums: Descriptive + Enum suffix (e.g., `UserStatusEnum`)
 
+#### Enum Conventions
+- **Enum Keys**: Use English strings (snake_case) or numeric values for enum constants
+  - Example: `const Current = 'current';` or `const Active = 1;`
+  - **NEVER** use Persian/Farsi text as enum key values
+- **Enum Labels**: Use Persian/Farsi text for labels/titles via `title_fa` property
+  - Implement `getTitleFa()` method to map enum values to Persian labels
+  - Example: `const Current = 'current';` maps to `'جاری'` in `getTitleFa()`
+- **Enum Structure**: All enums should:
+  - Extend `BenSampo\Enum\Enum`
+  - Include `public string $title_fa;` property
+  - Implement `getTitleFa($enumValue)` static method for Persian label mapping
+  - Optionally implement `getAllTypes()` method for API responses with `value` and `title_fa` keys
+
 #### Database Conventions
 - Table names: plural, snake_case (e.g., `users`, `waas_customers`)
 - Column names: snake_case
@@ -214,6 +227,54 @@ packages/
 6. Register package in main `composer.json` repositories
 7. Add PSR-4 autoload mapping in main `composer.json`
 8. Register Service Provider in `bootstrap/providers.php` or via auto-discovery
+
+### 14.1. Package Management Commands
+
+#### package:publish Command
+The `package:publish` command (from `emamie/base` package) is used to publish and run migrations and seeders for packages.
+
+**Usage:**
+```bash
+php artisan package:publish {package} [options]
+```
+
+**Package Names:**
+- Short names: `waas`, `trader`, `base`, `storage`
+- Full names: `hafez/waas`, `emamie/trader`, `emamie/base`, `emamie/storage`
+
+**Options:**
+- `--config` - Publish configuration files only
+- `--migrations` - Publish migrations only
+- `--migrate` - Run migrations only
+- `--seed` - Run seeders only
+- `--force` - Overwrite existing files
+
+**Examples:**
+```bash
+# Publish everything (config, migrations) and run migrations and seeders
+php artisan package:publish waas
+
+# Run migrations and seeders only
+php artisan package:publish waas --migrate --seed
+
+# Run seeders only
+php artisan package:publish waas --seed
+
+# Run migrations only
+php artisan package:publish trader --migrate
+
+# Publish config files only
+php artisan package:publish waas --config
+
+# Use full package name
+php artisan package:publish hafez/waas --migrate --seed
+```
+
+**Important Notes:**
+- All migrations and seeders are located in packages
+- Use `package:publish` command instead of running `php artisan migrate` or `php artisan db:seed` directly
+- The command automatically finds and runs all seeders in `packages/{vendor}/{package}/database/seeders/`
+- Migrations are loaded via `loadMigrationsFrom()` in Service Providers, so they don't need to be published
 
 ### 15. Environment Configuration
 - Use `.env` for environment-specific values
