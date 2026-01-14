@@ -131,7 +131,7 @@ class CustomerTagController extends Controller
                 ],
             ]);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode() ?: 500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -167,7 +167,7 @@ class CustomerTagController extends Controller
             $tag = $this->customerTagRepository->getOrFailCustomerTagById($tag_id);
             return ApiResponseClass::sendResponse(new CustomerTagResource($tag));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode() ?: 404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 
@@ -204,7 +204,7 @@ class CustomerTagController extends Controller
             $tag = $this->customerTagRepository->createCustomerTag($tagData);
             return ApiResponseClass::sendResponse(new CustomerTagResource($tag));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode() ?: 500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -244,7 +244,7 @@ class CustomerTagController extends Controller
             $tag = $this->customerTagRepository->updateCustomerTag($tag_id, $tagData);
             return ApiResponseClass::sendResponse(new CustomerTagResource($tag));
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode() ?: 500);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 500));
         }
     }
 
@@ -270,7 +270,7 @@ class CustomerTagController extends Controller
             $this->customerTagRepository->deleteCustomerTag($tag_id);
             return ApiResponseClass::sendResponse([], '', 200);
         } catch (Exception $exception) {
-            return ApiResponseClass::throw($exception, $exception->getMessage(), $exception->getCode() ?: 404);
+            return ApiResponseClass::throw($exception, $exception->getMessage(), (int)($exception->getCode() ?: 404));
         }
     }
 }

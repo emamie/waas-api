@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Hafez\Waas\Http\Controllers\App\V1\InfoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,7 +17,6 @@ use Hafez\Waas\Http\Controllers\App\V1\InfoController;
 */
 
 Route::prefix('app/v1')->group(function () {
-    // Info Route
-    Route::get('info', [InfoController::class, 'info']);
+    // App routes will be added here
 });
 

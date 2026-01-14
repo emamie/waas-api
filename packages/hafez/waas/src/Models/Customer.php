@@ -156,6 +156,14 @@ class Customer extends Model
     }
 
     /**
+     * Get all payments for this customer
+     */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'customer_id');
+    }
+
+    /**
      * Scope for active customers
      */
     public function scopeActive($query)

@@ -30,23 +30,44 @@ This package uses domain-based routing during development. It's configured to be
    php artisan package:serve waas
    ```
 
-3. Access the API:
-   ```
-   http://api.waas.local:8000/api/waas/app/v1/info
-   ```
-
 ## API Routes
 
 All API routes are prefixed with `api/waas`.
 
 ### Available Endpoints
 
-- `GET /api/waas/app/v1/info` - Get WAAS API information
-- `GET /api/waas/admin/v1/customers` - List customers (Admin)
-- `POST /api/waas/admin/v1/customers` - Create customer (Admin)
-- `GET /api/waas/admin/v1/customers/{id}` - Get customer details (Admin)
-- `PUT /api/waas/admin/v1/customers/{id}` - Update customer (Admin)
-- `DELETE /api/waas/admin/v1/customers/{id}` - Delete customer (Admin)
+#### Admin Endpoints
+
+**Customers:**
+- `GET /api/waas/admin/v1/customers` - List customers
+- `POST /api/waas/admin/v1/customers` - Create customer
+- `GET /api/waas/admin/v1/customers/{id}` - Get customer details
+- `PUT /api/waas/admin/v1/customers/{id}` - Update customer
+- `DELETE /api/waas/admin/v1/customers/{id}` - Delete customer
+
+**Customer Accounts:**
+- `GET /api/waas/admin/v1/customer-accounts` - List customer accounts
+- `POST /api/waas/admin/v1/customer-accounts` - Create customer account
+- `GET /api/waas/admin/v1/customer-accounts/{id}` - Get account details
+- `PUT /api/waas/admin/v1/customer-accounts/{id}` - Update account
+- `DELETE /api/waas/admin/v1/customer-accounts/{id}` - Delete account
+
+**Subscriptions:**
+- `GET /api/waas/admin/v1/subscriptions` - List subscriptions
+- `POST /api/waas/admin/v1/subscriptions` - Create subscription
+- `GET /api/waas/admin/v1/subscriptions/{id}` - Get subscription details
+- `PUT /api/waas/admin/v1/subscriptions/{id}` - Update subscription
+- `DELETE /api/waas/admin/v1/subscriptions/{id}` - Delete subscription
+
+**Payments:**
+- `GET /api/waas/admin/v1/payments` - List payments
+- `POST /api/waas/admin/v1/payments` - Create payment
+- `GET /api/waas/admin/v1/payments/{id}` - Get payment details
+- `PUT /api/waas/admin/v1/payments/{id}` - Update payment
+- `DELETE /api/waas/admin/v1/payments/{id}` - Delete payment
+
+**Sites, Plans, Servers:**
+- Similar CRUD endpoints for Sites, Plans, and Servers
 
 ## Structure
 
@@ -58,7 +79,6 @@ packages/hafez/waas/
 │   ├── Http/
 │   │   └── Controllers/
 │   │       ├── App/V1/
-│   │       │   └── InfoController.php
 │   │       └── Controller.php
 │   ├── Helpers/
 │   │   └── helpers.php
@@ -71,7 +91,24 @@ packages/hafez/waas/
 └── composer.json
 ```
 
+## Documentation
+
+- [Customer Accounts API Guide](./ACCOUNTS_API_GUIDE.md) - راهنمای کامل API حساب‌های مشتری
+- [Payments API Guide](./PAYMENTS_API_GUIDE.md) - راهنمای کامل API پرداخت‌ها
+
 ## Development
 
 This package follows the same domain-based routing pattern as other packages in the project. See `PACKAGE_DEVELOPMENT.md` in the root directory for more information.
+
+## Seeders
+
+To seed the database with sample data:
+
+```bash
+php artisan db:seed --class=Hafez\\Waas\\Database\\Seeders\\CustomerSeeder
+php artisan db:seed --class=Hafez\\Waas\\Database\\Seeders\\PlanSeeder
+php artisan db:seed --class=Hafez\\Waas\\Database\\Seeders\\SiteSeeder
+php artisan db:seed --class=Hafez\\Waas\\Database\\Seeders\\SubscriptionSeeder
+php artisan db:seed --class=Hafez\\Waas\\Database\\Seeders\\PaymentSeeder
+```
 

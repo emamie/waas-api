@@ -18,9 +18,10 @@ class ApiResponseClass
     {
         return response()->json([
             'status' => 'success',
+            'code' => $code,
             'message' => $message,
             'data' => $data,
-        ], $code);
+        ], 200);
     }
 
     /**
@@ -35,14 +36,17 @@ class ApiResponseClass
     {
         $response = [
             'status' => 'error',
+            'code' => $code,
             'message' => $message,
         ];
 
         if ($errors !== null) {
             $response['errors'] = $errors;
+        } else {
+            $response['errors'] = [$message];
         }
 
-        return response()->json($response, $code);
+        return response()->json($response, 200);
     }
 
     /**
