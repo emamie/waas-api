@@ -1,0 +1,53 @@
+{
+    "name": "hafez/shop",
+    "description": "A Laravel 12 package for Shop functionality with API support",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "laravel-package",
+        "shop",
+        "api"
+    ],
+    "authors": [
+        {
+            "name": "Hafez",
+            "email": "info@hafez.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^12.0",
+        "illuminate/database": "^12.0",
+        "illuminate/http": "^12.0",
+        "illuminate/routing": "^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "phpunit/phpunit": "^11.0",
+        "laravel/pint": "^1.13"
+    },
+    "autoload": {
+        "psr-4": {
+            "Hafez\\Shop\\": "src/",
+            "Hafez\\Shop\\Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "src/Helpers/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hafez\\Shop\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Hafez\\Shop\\Providers\\ShopServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

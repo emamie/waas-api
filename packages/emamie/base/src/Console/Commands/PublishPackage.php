@@ -36,6 +36,7 @@ class PublishPackage extends Command
     protected $packageMap = [
         'trader' => 'emamie/trader',
         'waas' => 'hafez/waas',
+        'shop' => 'hafez/shop',
         'base' => 'emamie/base',
         'storage' => 'emamie/storage',
     ];

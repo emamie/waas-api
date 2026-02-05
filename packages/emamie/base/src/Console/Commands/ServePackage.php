@@ -37,6 +37,7 @@ class ServePackage extends Command
         $packageMap = [
             'trader' => 'emamie/trader',
             'waas' => 'hafez/waas',
+            'shop' => 'hafez/shop',
         ];
 
         // Determine full package name

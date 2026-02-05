@@ -32,6 +32,7 @@ class ListPackages extends Command
         $packages = [
             'trader' => 'emamie/trader',
             'waas' => 'hafez/waas',
+            'shop' => 'hafez/shop',
         ];
 
         $this->info('Package Configuration');

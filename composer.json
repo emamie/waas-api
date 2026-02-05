@@ -12,6 +12,7 @@
         "emamie/storage": "@dev",
         "firebase/php-jwt": "^6.10",
         "hafez/waas": "@dev",
+        "hafez/shop": "@dev",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.9",
@@ -45,6 +46,10 @@
         {
             "type": "path",
             "url": "./packages/hafez/waas"
+        },
+        {
+            "type": "path",
+            "url": "./packages/hafez/shop"
         }
     ],
     "autoload": {
@@ -56,10 +61,14 @@
             "Emamie\\Base\\": "packages/emamie/base/src/",
             "Emamie\\Trader\\": "packages/emamie/trader/src/",
             "Emamie\\Storage\\": "packages/emamie/storage/src/",
-            "Hafez\\Waas\\": "packages/hafez/waas/src/"
+            "Hafez\\Waas\\": "packages/hafez/waas/src/",
+            "Hafez\\Waas\\Database\\Seeders\\": "packages/hafez/waas/database/seeders/",
+            "Hafez\\Shop\\": "packages/hafez/shop/src/",
+            "Hafez\\Shop\\Database\\Seeders\\": "packages/hafez/shop/database/seeders/",
+            "Emamie\\Base\\Database\\Seeders\\": "packages/emamie/base/database/seeders/",
+            "Emamie\\Trader\\Database\\Seeders\\": "packages/emamie/trader/database/seeders/"
         },
         "classmap": [
-            "packages/emamie/trader/database/seeders"
         ],
         "files": [
             "app/Helpers/helpers.php",
