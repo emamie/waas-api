@@ -9,9 +9,27 @@ use Emamie\Trader\Models\Site;
 use Emamie\Trader\Services\RlsService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use OpenApi\Attributes as OA;
 
 class SiteInfoController extends Controller
 {
+    #[OA\Get(
+        path: "/api/trader/app/v1/info",
+        summary: "Get site information",
+        description: "Retrieves site information based on the domain extracted from the request host. The domain is automatically detected by the SetRlsContext middleware.",
+        tags: ["App: Site Info"],
+        security: [['AppToken' => []]],
+        operationId: "app-v1-site-info",
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Success",
+                ref: "#/components/responses/site-info-response"
+            ),
+            new OA\Response(response: 404, description: "Site not found"),
+            new OA\Response(response: 500, ref: "#/components/responses/500"),
+        ]
+    )]
     /**
      * Get site information by domain (extracted from request host by middleware)
      * 
