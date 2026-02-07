@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use Emamie\Base\Console\Commands\ListPackages;
 use Emamie\Base\Console\Commands\ServePackage;
 use Emamie\Base\Console\Commands\PublishPackage;
+use Emamie\Base\Services\PackageDomainService;
 
 class BaseServiceProvider extends ServiceProvider
 {
@@ -15,7 +16,10 @@ class BaseServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Register PackageDomainService as singleton
+        $this->app->singleton(PackageDomainService::class, function ($app) {
+            return new PackageDomainService();
+        });
     }
 
     /**

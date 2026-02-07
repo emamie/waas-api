@@ -8,11 +8,11 @@
         "php": "^8.2",
         "bensampo/laravel-enum": "^6.11",
         "emamie/base": "@dev",
-        "emamie/trader": "@dev",
         "emamie/storage": "@dev",
+        "emamie/trader": "@dev",
         "firebase/php-jwt": "^6.10",
-        "hafez/waas": "@dev",
         "hafez/shop": "@dev",
+        "hafez/waas": "@dev",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.9",
@@ -80,7 +80,9 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\": "tests/"
+            "Tests\\": "tests/",
+            "Emamie\\Trader\\Tests\\": "packages/emamie/trader/tests/",
+            "Hafez\\Shop\\Tests\\": "packages/hafez/shop/tests/"
         }
     },
     "scripts": {

@@ -6,11 +6,9 @@ use OpenApi\Attributes as OA;
 
 define("TRADER_APP_URL", config('app.url'));
 
-#[OA\Info(
-    title: "Trader API",
-    version: "1.0.0",
-    description: "API documentation for the Trader package"
-)]
+// Note: @OA\Info() is defined in Emamie\Base\OpenApi\OpenApiSpec
+// Only one @OA\Info() is allowed per OpenAPI specification
+
 #[OA\ExternalDocumentation(
     description: "External documentation",
     url: "https://github.com/emamie/trader"
@@ -25,24 +23,8 @@ define("TRADER_APP_URL", config('app.url'));
     url: "https://api.example.com"
 )]
 
-#[OA\SecurityScheme(
-    securityScheme: 'AppToken',
-    type: 'http',
-    scheme: 'bearer',
-    bearerFormat: 'JWT'
-)]
-#[OA\SecurityScheme(
-    securityScheme: 'AdminToken',
-    type: 'http',
-    scheme: 'bearer',
-    bearerFormat: 'JWT'
-)]
-#[OA\SecurityScheme(
-    securityScheme: "SystemToken",
-    in: "header",
-    name: "X-API-KEY",
-    type: "apiKey"
-)]
+// Note: Security schemes are defined in Emamie\Base\OpenApi\OpenApiSpec
+// (AdminToken, AppToken, SystemToken)
 
 #[OA\Schema(
     schema: "Trade",
@@ -108,24 +90,8 @@ define("TRADER_APP_URL", config('app.url'));
     )
 )]
 
-#[OA\Response(
-    response: "500",
-    description: "Internal server error",
-    content: new OA\JsonContent(
-        type: "object",
-        properties: [
-            new OA\Property(property: "status", type: "string", example: "error"),
-            new OA\Property(
-                property: "error",
-                type: "object",
-                properties: [
-                    new OA\Property(property: "code", type: "integer", example: 500),
-                    new OA\Property(property: "message", type: "array", items: new OA\Items(type: "string", example: "Something went wrong!")),
-                ]
-            ),
-        ]
-    )
-)]
+// Note: @OA\Response(response: "500") is defined in Emamie\Base\OpenApi\OpenApiResponse
+// Common error responses should be defined in the base package to avoid duplicates
 
 class OpenApiSpec
 {
