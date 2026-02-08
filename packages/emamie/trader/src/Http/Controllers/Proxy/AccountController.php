@@ -198,26 +198,52 @@ class AccountController extends Controller
                     }
                     
                     if ($mobile) {
+                        Log::info('LoginTwoFactor: Starting admin session setup', [
+                            'mobile' => $mobile,
+                            'username' => $username,
+                        ]);
+                        
                         // Get current host
                         $currentHost = $request->getHost();
                         $currentPort = $request->getPort();
-                        $currentDomain = $currentHost;
+                        $currentDomain = $currentHost . ($currentPort && !in_array($currentPort, [80, 443]) ? ':' . $currentPort : '');
+                        
+                        Log::info('LoginTwoFactor: Domain constructed', [
+                            'current_host' => $currentHost,
+                            'current_port' => $currentPort,
+                            'current_domain' => $currentDomain,
+                        ]);
                         
                         // Check if mobile matches any site admin mobile
                         // Compare mobile in normalized format (handle both 09xxxxxxxxx and 989xxxxxxxxx formats)
-                        $site = $this->findSiteByAdminMobile($mobile);
+                        // Pass domain to avoid duplicates when same mobile is used in multiple sites
+                        $site = $this->findSiteByAdminMobile($mobile, $currentDomain);
+                        
+                        Log::info('LoginTwoFactor: Site lookup result', [
+                            'mobile' => $mobile,
+                            'current_domain' => $currentDomain,
+                            'site_found' => $site !== null,
+                            'site_id' => $site?->id,
+                            'site_domain' => $site?->domain,
+                            'site_admin_mobile' => $site?->admin_mobile,
+                        ]);
                         
                         if ($site) {
                             // Verify that current host matches site domain
                             if ($site->domain !== $currentDomain) {
-                                Log::warning('Domain mismatch in LoginTwoFactor', [
+                                Log::warning('LoginTwoFactor: Domain mismatch', [
                                     'site_domain' => $site->domain,
                                     'current_domain' => $currentDomain,
                                     'mobile' => $mobile,
+                                    'domain_match' => false,
                                 ]);
                                 // Return error if domain doesn't match
                                 //return ApiResponseClass::sendResponse([], 'دامنه درخواست با دامنه سایت ثبت شده مطابقت ندارد.', 403);
                             } else {
+                                Log::info('LoginTwoFactor: Domain match confirmed, storing admin session', [
+                                    'site_domain' => $site->domain,
+                                    'current_domain' => $currentDomain,
+                                ]);
                             
                                 // Store JWT in Redis as admin session
                                 $sessionKey = "admin_session:{$site->id}";
@@ -225,9 +251,17 @@ class AccountController extends Controller
                                 // Remove quotes from token if present
                                 $tokenToStore = trim($responseBody, '"\'');
                                 $ttl = config('trader.admin_session_ttl', 86400);
+                                
+                                Log::info('LoginTwoFactor: Storing admin session in Redis', [
+                                    'session_key' => $sessionKey,
+                                    'token_preview' => substr($tokenToStore, 0, 20) . '...',
+                                    'token_length' => strlen($tokenToStore),
+                                    'ttl' => $ttl,
+                                ]);
+                                
                                 Redis::setex($sessionKey, $ttl, $tokenToStore);
                                 
-                                Log::info('Admin session stored in Redis', [
+                                Log::info('LoginTwoFactor: Admin session stored successfully', [
                                     'site_id' => $site->id,
                                     'mobile' => $mobile,
                                     'username' => $username,
@@ -235,7 +269,15 @@ class AccountController extends Controller
                                     'domain' => $currentDomain,
                                 ]);
                             }
+                        } else {
+                            Log::warning('LoginTwoFactor: No site found for mobile', [
+                                'mobile' => $mobile,
+                            ]);
                         }
+                    } else {
+                        Log::warning('LoginTwoFactor: Mobile is null or empty', [
+                            'username' => $username,
+                        ]);
                     }
                     
                     // If user is sysadmin, return JSON response with is_sysadmin field
@@ -300,6 +342,11 @@ class AccountController extends Controller
             $isAdmin = false;
             if ($token && $responseData !== null) {
                 try {
+                    Log::info('GetProfile: Starting admin check', [
+                        'has_token' => !empty($token),
+                        'token_preview' => substr($token ?? '', 0, 20) . '...',
+                    ]);
+                    
                     // Extract mobile from GetProfile response data
                     $mobile = null;
                     
@@ -310,6 +357,11 @@ class AccountController extends Controller
                         $mobile = $responseData->mobile ?? $responseData->phone ?? $responseData->userName ?? $responseData->username ?? null;
                     }
                     
+                    Log::info('GetProfile: Mobile extracted from response', [
+                        'mobile_raw' => $mobile,
+                        'response_keys' => is_array($responseData) ? array_keys($responseData) : 'object',
+                    ]);
+                    
                     // Normalize mobile format
                     if ($mobile && function_exists('fixMobile')) {
                         $mobile = fixMobile($mobile);
@@ -317,48 +369,112 @@ class AccountController extends Controller
                         $mobile = $this->normalizeMobile($mobile);
                     }
                     
+                    Log::info('GetProfile: Mobile normalized', [
+                        'mobile_normalized' => $mobile,
+                    ]);
+                    
                     if ($mobile) {
                         // Get current host
                         $currentHost = $request->getHost();
                         $currentPort = $request->getPort();
                         $currentDomain = $currentHost . ($currentPort && !in_array($currentPort, [80, 443]) ? ':' . $currentPort : '');
                         
+                        Log::info('GetProfile: Domain constructed', [
+                            'current_host' => $currentHost,
+                            'current_port' => $currentPort,
+                            'current_domain' => $currentDomain,
+                        ]);
+                        
                         // Check if mobile matches any site admin mobile
                         // Compare mobile in normalized format (handle both 09xxxxxxxxx and 989xxxxxxxxx formats)
-                        $site = $this->findSiteByAdminMobile($mobile);
+                        // Pass domain to avoid duplicates when same mobile is used in multiple sites
+                        $site = $this->findSiteByAdminMobile($mobile, $currentDomain);
+                        
+                        Log::info('GetProfile: Site lookup result', [
+                            'mobile' => $mobile,
+                            'current_domain' => $currentDomain,
+                            'site_found' => $site !== null,
+                            'site_id' => $site?->id,
+                            'site_domain' => $site?->domain,
+                            'site_admin_mobile' => $site?->admin_mobile,
+                        ]);
                         
                         if ($site) {
                             // Verify that current host matches site domain
                             if ($site->domain !== $currentDomain) {
-                                Log::warning('Domain mismatch in GetProfile', [
+                                Log::warning('GetProfile: Domain mismatch', [
                                     'site_domain' => $site->domain,
                                     'current_domain' => $currentDomain,
                                     'mobile' => $mobile,
+                                    'domain_match' => false,
                                 ]);
                                 // Don't set is_admin if domain doesn't match, but don't fail the request
                                 // The user is not admin if domain doesn't match
                             } else {
+                                Log::info('GetProfile: Domain match confirmed', [
+                                    'site_domain' => $site->domain,
+                                    'current_domain' => $currentDomain,
+                                ]);
+                                
                                 // Check if active session exists in Redis
                                 $sessionKey = "admin_session:{$site->id}";
                                 $sessionToken = Redis::get($sessionKey);
+                                
+                                Log::info('GetProfile: Redis session check', [
+                                    'session_key' => $sessionKey,
+                                    'session_exists' => $sessionToken !== null,
+                                    'session_token_preview' => $sessionToken ? substr($sessionToken, 0, 20) . '...' : null,
+                                ]);
                                 
                                 // Normalize tokens by removing quotes for comparison
                                 $normalizedToken = trim($token ?? '', '"\'');
                                 $normalizedSessionToken = trim($sessionToken ?? '', '"\'');
                                 
+                                Log::info('GetProfile: Token comparison', [
+                                    'normalized_token_preview' => substr($normalizedToken, 0, 20) . '...',
+                                    'normalized_session_token_preview' => $normalizedSessionToken ? substr($normalizedSessionToken, 0, 20) . '...' : null,
+                                    'tokens_match' => $normalizedSessionToken && $normalizedSessionToken === $normalizedToken,
+                                    'token_length' => strlen($normalizedToken),
+                                    'session_token_length' => $normalizedSessionToken ? strlen($normalizedSessionToken) : 0,
+                                ]);
+                                
                                 // User is admin if session exists and matches current token
                                 if ($normalizedSessionToken && $normalizedSessionToken === $normalizedToken) {
                                     $isAdmin = true;
+                                    Log::info('GetProfile: Admin status set to true', [
+                                        'site_id' => $site->id,
+                                        'mobile' => $mobile,
+                                    ]);
+                                } else {
+                                    Log::warning('GetProfile: Admin status remains false', [
+                                        'reason' => $normalizedSessionToken ? 'token_mismatch' : 'no_session',
+                                        'site_id' => $site->id,
+                                        'mobile' => $mobile,
+                                    ]);
                                 }
                             }
+                        } else {
+                            Log::warning('GetProfile: No site found for mobile', [
+                                'mobile' => $mobile,
+                            ]);
                         }
+                    } else {
+                        Log::warning('GetProfile: Mobile is null or empty', [
+                            'response_data_type' => gettype($responseData),
+                        ]);
                     }
                 } catch (Exception $e) {
                     // Log error but don't fail the request
-                    Log::warning('Failed to check admin status in GetProfile', [
+                    Log::error('GetProfile: Failed to check admin status', [
                         'error' => $e->getMessage(),
+                        'trace' => $e->getTraceAsString(),
                     ]);
                 }
+            } else {
+                Log::warning('GetProfile: Skipping admin check', [
+                    'has_token' => !empty($token),
+                    'has_response_data' => $responseData !== null,
+                ]);
             }
 
             // Get sysadmin status from middleware
@@ -531,9 +647,13 @@ class AccountController extends Controller
     }
 
     /**
-     * Find site by admin mobile (handles both 09xxxxxxxxx and 989xxxxxxxxx formats)
+     * Find site by admin mobile and domain (handles both 09xxxxxxxxx and 989xxxxxxxxx formats)
+     * 
+     * @param string $mobile Admin mobile number
+     * @param string|null $domain Current domain (optional, but recommended to avoid duplicates)
+     * @return Site|null
      */
-    private function findSiteByAdminMobile(string $mobile): ?Site
+    private function findSiteByAdminMobile(string $mobile, ?string $domain = null): ?Site
     {
         // Normalize the input mobile to 09xxxxxxxxx format
         $normalizedMobile = $this->normalizeMobileTo09($mobile);
@@ -542,19 +662,38 @@ class AccountController extends Controller
             return null;
         }
         
-        // Try direct match first with normalized mobile
-        $site = Site::where('admin_mobile', $normalizedMobile)->first();
+        // Build query with mobile match
+        $query = Site::where(function ($q) use ($normalizedMobile, $mobile) {
+            $q->where('admin_mobile', $normalizedMobile)
+              ->orWhere('admin_mobile', $mobile);
+        });
+        
+        // If domain is provided, also filter by domain to avoid duplicates
+        if ($domain) {
+            $query->where('domain', $domain);
+        }
+        
+        // Try direct match first
+        $site = $query->first();
         if ($site) {
             return $site;
         }
         
-        // Try matching with original mobile format
-        $site = Site::where('admin_mobile', $mobile)->first();
-        if ($site) {
-            return $site;
+        // If domain was provided but no match found, try without domain filter
+        // (fallback for cases where domain might be slightly different)
+        if ($domain) {
+            $queryWithoutDomain = Site::where(function ($q) use ($normalizedMobile, $mobile) {
+                $q->where('admin_mobile', $normalizedMobile)
+                  ->orWhere('admin_mobile', $mobile);
+            });
+            
+            $site = $queryWithoutDomain->first();
+            if ($site) {
+                return $site;
+            }
         }
         
-        // Try matching by normalizing database mobile values
+        // Try matching by normalizing database mobile values (fallback)
         $sites = Site::whereNotNull('admin_mobile')->get();
         
         foreach ($sites as $siteItem) {
@@ -567,7 +706,13 @@ class AccountController extends Controller
             $normalizedDbMobile = $this->normalizeMobileTo09($dbMobile);
             
             // Compare normalized values
-            if ($normalizedDbMobile === $normalizedMobile || $dbMobile === $normalizedMobile || $normalizedDbMobile === $mobile) {
+            $mobileMatch = $normalizedDbMobile === $normalizedMobile || $dbMobile === $normalizedMobile || $normalizedDbMobile === $mobile;
+            
+            if ($mobileMatch) {
+                // If domain is provided, also check domain match
+                if ($domain && $siteItem->domain !== $domain) {
+                    continue;
+                }
                 return $siteItem;
             }
         }
