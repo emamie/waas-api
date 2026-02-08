@@ -19,7 +19,7 @@ use Emamie\Trader\Http\Middleware\SysAdmin;
 |
 */
 
-Route::middleware(['api', ExtractBearerToken::class, SysAdmin::class])->prefix('api/v1/trader')->group(function () {
+Route::middleware(['api', ExtractBearerToken::class])->prefix('api/v1/trader')->group(function () {
     
     // Account Routes
     Route::prefix('Account')->group(function () {

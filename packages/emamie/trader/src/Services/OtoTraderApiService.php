@@ -83,6 +83,7 @@ class OtoTraderApiService implements OtoTraderApiServiceInterface
 
         try {
             $request = Http::timeout($this->timeout)
+                ->withOptions(['version' => 1.1])
                 ->withHeaders($headers);
 
             // Log request for debugging

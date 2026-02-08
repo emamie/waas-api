@@ -59,12 +59,5 @@ class AppServiceProvider extends ServiceProvider
             // 'User' => \App\Models\User::class,
             'User' => \App\Models\User::class,
         ]);
-
-        Http::macro('toApi', function () {
-            return Http::withOptions([
-                'version' => 1.1,
-                'timeout' => 30,
-            ]);
-        });
     }
 }
