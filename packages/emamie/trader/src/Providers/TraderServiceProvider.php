@@ -114,6 +114,10 @@ class TraderServiceProvider extends ServiceProvider
         // Load system routes (for sysadmin only)
         Route::middleware(['api', SetRlsContext::class])
             ->group(__DIR__ . '/../../routes/system.php');
+
+        // Load admin routes (for site owners)
+        Route::middleware(['api', SetRlsContext::class])
+            ->group(__DIR__ . '/../../routes/admin.php');
     }
 }
 

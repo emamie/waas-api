@@ -14,6 +14,46 @@ use Exception;
 class SiteController extends Controller
 {
     /**
+     * Get site settings/information
+     * 
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function settings(Request $request): JsonResponse
+    {
+        try {
+            // Get site from middleware
+            $site = $request->attributes->get('trader_site');
+            
+            if (!$site) {
+                return ApiResponseClass::sendResponse([], 'سایت یافت نشد.', 404);
+            }
+
+            return ApiResponseClass::sendResponse([
+                'site' => [
+                    'id' => $site->id,
+                    'domain' => $site->domain,
+                    'site_title' => $site->site_title,
+                    'logo' => $site->logo,
+                    'logo_url' => $site->logo_url,
+                    'primary_color' => $site->primary_color,
+                    'primary_complementary_color' => $site->primary_complementary_color,
+                    'secondary_color' => $site->secondary_color,
+                    'secondary_complementary_color' => $site->secondary_complementary_color,
+                    'whatsapp_number' => $site->whatsapp_number,
+                ]
+            ], '', 200);
+
+        } catch (Exception $e) {
+            Log::error('Failed to get site settings', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            return ApiResponseClass::sendResponse([], 'خطا در دریافت اطلاعات سایت: ' . $e->getMessage(), 500);
+        }
+    }
+
+    /**
      * Update site information (logo, title, colors, whatsapp number)
      * 
      * @param Request $request
