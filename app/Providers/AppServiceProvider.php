@@ -28,6 +28,7 @@ use App\Services\NeginSendSmsService;
 use App\Services\OtpService;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Http;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -58,5 +59,12 @@ class AppServiceProvider extends ServiceProvider
             // 'User' => \App\Models\User::class,
             'User' => \App\Models\User::class,
         ]);
+
+        Http::macro('toApi', function () {
+            return Http::withOptions([
+                'version' => 1.1,
+                'timeout' => 30,
+            ]);
+        });
     }
 }

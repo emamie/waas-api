@@ -24,6 +24,8 @@ class StoreSiteRequest extends FormRequest
             'domain' => ['required', 'string', 'max:255', 'unique:trader_sites,domain'],
             'owner_id' => ['nullable', 'string', 'uuid'],
             'site_title' => ['nullable', 'string', 'max:255'],
+            'main_slogan' => ['nullable', 'string'],
+            'sub_slogan' => ['nullable', 'string'],
             'logo' => ['nullable', 'string', 'max:255'],
             'primary_color' => ['nullable', 'string', 'max:7', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'primary_complementary_color' => ['nullable', 'string', 'max:7', 'regex:/^#[0-9A-Fa-f]{6}$/'],

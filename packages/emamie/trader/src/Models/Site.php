@@ -46,6 +46,8 @@ class Site extends Model
         'domain',
         'owner_id',
         'site_title',
+        'main_slogan',
+        'sub_slogan',
         'logo',
         'primary_color',
         'primary_complementary_color',

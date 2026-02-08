@@ -34,6 +34,8 @@ class SiteController extends Controller
                     'id' => $site->id,
                     'domain' => $site->domain,
                     'site_title' => $site->site_title,
+                    'main_slogan' => $site->main_slogan,
+                    'sub_slogan' => $site->sub_slogan,
                     'logo' => $site->logo,
                     'logo_url' => $site->logo_url,
                     'primary_color' => $site->primary_color,
@@ -74,6 +76,16 @@ class SiteController extends Controller
             // Update site title if provided
             if ($request->has('site_title')) {
                 $updateData['site_title'] = $request->input('site_title');
+            }
+
+            // Update main slogan if provided
+            if ($request->has('main_slogan')) {
+                $updateData['main_slogan'] = $request->input('main_slogan');
+            }
+
+            // Update sub slogan if provided
+            if ($request->has('sub_slogan')) {
+                $updateData['sub_slogan'] = $request->input('sub_slogan');
             }
 
             // Update primary color if provided
@@ -140,6 +152,8 @@ class SiteController extends Controller
                         'id' => $site->id,
                         'domain' => $site->domain,
                         'site_title' => $site->site_title,
+                        'main_slogan' => $site->main_slogan,
+                        'sub_slogan' => $site->sub_slogan,
                         'logo' => $site->logo,
                         'logo_url' => $site->logo_url,
                         'primary_color' => $site->primary_color,

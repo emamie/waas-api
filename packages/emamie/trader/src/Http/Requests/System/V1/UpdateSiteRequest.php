@@ -27,6 +27,8 @@ class UpdateSiteRequest extends FormRequest
             'domain' => ['sometimes', 'required', 'string', 'max:255', 'unique:trader_sites,domain,' . $siteId],
             'owner_id' => ['sometimes', 'nullable', 'string', 'uuid'],
             'site_title' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'main_slogan' => ['sometimes', 'nullable', 'string'],
+            'sub_slogan' => ['sometimes', 'nullable', 'string'],
             'logo' => ['sometimes', 'nullable', 'string', 'max:255'],
             'primary_color' => ['sometimes', 'nullable', 'string', 'max:7', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'primary_complementary_color' => ['sometimes', 'nullable', 'string', 'max:7', 'regex:/^#[0-9A-Fa-f]{6}$/'],
