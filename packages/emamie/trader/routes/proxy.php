@@ -7,6 +7,7 @@ use Emamie\Trader\Http\Controllers\Proxy\ApiInfoController;
 use Emamie\Trader\Http\Controllers\Proxy\ETFController;
 use Emamie\Trader\Http\Controllers\Proxy\MarketController;
 use Emamie\Trader\Http\Middleware\ExtractBearerToken;
+use Emamie\Trader\Http\Middleware\SysAdmin;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,7 +19,7 @@ use Emamie\Trader\Http\Middleware\ExtractBearerToken;
 |
 */
 
-Route::middleware(['api', ExtractBearerToken::class])->prefix('api/v1/trader')->group(function () {
+Route::middleware(['api', ExtractBearerToken::class, SysAdmin::class])->prefix('api/v1/trader')->group(function () {
     
     // Account Routes
     Route::prefix('Account')->group(function () {

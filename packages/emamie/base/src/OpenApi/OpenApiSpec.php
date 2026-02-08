@@ -28,6 +28,13 @@ define("APP_URL", config('app.url'));
     name:"X-API-KEY",
     type:"apiKey"
 )]
+#[OA\SecurityScheme(
+    securityScheme: 'SysAdminToken',
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT',
+    description: 'Bearer token for system administrators'
+)]
 
 class OpenApiSpec
 {

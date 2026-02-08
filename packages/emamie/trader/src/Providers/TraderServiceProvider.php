@@ -14,6 +14,8 @@ use Emamie\Trader\Services\OtoTraderApiService;
 use Emamie\Trader\Services\Contracts\MessageWaySmsServiceInterface;
 use Emamie\Trader\Services\MessageWaySmsService;
 use Emamie\Trader\Http\Middleware\SetRlsContext;
+use Emamie\Trader\Repositories\Contracts\SiteRepositoryInterface;
+use Emamie\Trader\Repositories\SiteRepository;
 
 class TraderServiceProvider extends ServiceProvider
 {
@@ -52,6 +54,12 @@ class TraderServiceProvider extends ServiceProvider
         $this->app->bind(
             MessageWaySmsServiceInterface::class,
             MessageWaySmsService::class
+        );
+
+        // Register Site Repository
+        $this->app->bind(
+            SiteRepositoryInterface::class,
+            SiteRepository::class
         );
     }
 
@@ -102,6 +110,10 @@ class TraderServiceProvider extends ServiceProvider
         // Load proxy routes with RLS middleware
         Route::middleware(['api', SetRlsContext::class])
             ->group(__DIR__ . '/../../routes/proxy.php');
+
+        // Load system routes (for sysadmin only)
+        Route::middleware(['api', SetRlsContext::class])
+            ->group(__DIR__ . '/../../routes/system.php');
     }
 }
 

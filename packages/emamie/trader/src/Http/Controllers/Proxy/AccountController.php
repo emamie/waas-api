@@ -181,6 +181,22 @@ class AccountController extends Controller
                         $mobile = $this->normalizeMobile($username);
                     }
                     
+                    // Check if user is sysadmin
+                    $isSysAdmin = $this->isSysAdmin($mobile);
+                    
+                    // Store token to mobile mapping in Redis for middleware to use
+                    if ($mobile) {
+                        $tokenToStore = trim($responseBody, '"\'');
+                        $tokenMobileKey = "token_mobile:{$tokenToStore}";
+                        $ttl = config('trader.admin_session_ttl', 86400);
+                        Redis::setex($tokenMobileKey, $ttl, $mobile);
+                        
+                        Log::debug('Token to mobile mapping stored in Redis', [
+                            'token_mobile_key' => $tokenMobileKey,
+                            'mobile' => $mobile,
+                        ]);
+                    }
+                    
                     if ($mobile) {
                         // Get current host
                         $currentHost = $request->getHost();
@@ -220,6 +236,14 @@ class AccountController extends Controller
                                 ]);
                             }
                         }
+                    }
+                    
+                    // If user is sysadmin, return JSON response with is_sysadmin field
+                    if ($isSysAdmin) {
+                        return response()->json([
+                            'token' => $responseBody,
+                            'is_sysadmin' => true,
+                        ], $statusCode);
                     }
                 } catch (Exception $e) {
                     // Log error but don't fail the request
@@ -337,11 +361,16 @@ class AccountController extends Controller
                 }
             }
 
-            // Add is_admin field to response if it's an array or object
+            // Get sysadmin status from middleware
+            $isSysAdmin = $request->attributes->get('sysadmin', false);
+
+            // Add is_admin and is_sysadmin fields to response if it's an array or object
             if (is_array($responseData)) {
                 $responseData['is_admin'] = $isAdmin;
+                $responseData['is_sysadmin'] = $isSysAdmin;
             } elseif (is_object($responseData)) {
                 $responseData->is_admin = $isAdmin;
+                $responseData->is_sysadmin = $isSysAdmin;
             }
 
             return response()->json($responseData, $statusCode);
@@ -544,6 +573,31 @@ class AccountController extends Controller
         }
         
         return null;
+    }
+
+    /**
+     * Check if mobile number belongs to a system admin
+     */
+    private function isSysAdmin(?string $mobile): bool
+    {
+        if (!$mobile) {
+            return false;
+        }
+        
+        // Normalize mobile to 09xxxxxxxxx format
+        $normalizedMobile = $this->normalizeMobileTo09($mobile);
+        
+        if (!$normalizedMobile) {
+            return false;
+        }
+        
+        // System admin phone numbers
+        $sysAdminPhones = [
+            '09151089133',
+            '09305022468',
+        ];
+        
+        return in_array($normalizedMobile, $sysAdminPhones);
     }
 
 }
