@@ -32,16 +32,19 @@
         ],
         "models": [
           "Site",
-          "Trade"
+          "Trade",
+          "SiteFund"
         ],
         "tables": [
           "trader_sites",
-          "trader_trades"
+          "trader_trades",
+          "trader_site_funds"
         ],
         "routes": [
           "api.php",
           "proxy.php",
-          "web.php"
+          "web.php",
+          "admin.php"
         ]
       },
       {

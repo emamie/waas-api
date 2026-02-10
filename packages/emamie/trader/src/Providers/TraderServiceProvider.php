@@ -16,6 +16,10 @@ use Emamie\Trader\Services\MessageWaySmsService;
 use Emamie\Trader\Http\Middleware\SetRlsContext;
 use Emamie\Trader\Repositories\Contracts\SiteRepositoryInterface;
 use Emamie\Trader\Repositories\SiteRepository;
+use Emamie\Trader\Repositories\Contracts\SiteFundRepositoryInterface;
+use Emamie\Trader\Repositories\SiteFundRepository;
+use Emamie\Trader\Services\Contracts\SiteFundServiceInterface;
+use Emamie\Trader\Services\SiteFundService;
 
 class TraderServiceProvider extends ServiceProvider
 {
@@ -60,6 +64,18 @@ class TraderServiceProvider extends ServiceProvider
         $this->app->bind(
             SiteRepositoryInterface::class,
             SiteRepository::class
+        );
+
+        // Register Site Fund Repository
+        $this->app->bind(
+            SiteFundRepositoryInterface::class,
+            SiteFundRepository::class
+        );
+
+        // Register Site Fund Service
+        $this->app->bind(
+            SiteFundServiceInterface::class,
+            SiteFundService::class
         );
     }
 
