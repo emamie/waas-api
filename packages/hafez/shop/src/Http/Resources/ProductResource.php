@@ -14,48 +14,27 @@ class ProductResource extends JsonResource
             'description' => $this->description,
             'sku' => $this->sku,
             'category_id' => $this->category_id,
+            'category' => $this->whenLoaded('category', fn () => [
+                'id' => $this->category->id,
+                'name' => $this->category->name,
+            ]),
             'unit_id' => $this->unit_id,
+            'unit' => $this->whenLoaded('unit', fn () => [
+                'id' => $this->unit->id,
+                'name' => $this->unit->name,
+            ]),
             'tax_rate' => $this->tax_rate,
             'image_url' => $this->image_url,
             'track_inventory' => $this->track_inventory,
-            'category' => $this->whenLoaded('category', function () {
-                return $this->category ? [
-                    'id' => $this->category->id,
-                    'name' => $this->category->name,
-                    'slug' => $this->category->slug,
-                ] : null;
-            }),
-            'unit' => $this->whenLoaded('unit', function () {
-                return $this->unit ? [
-                    'id' => $this->unit->id,
-                    'name' => $this->unit->name,
-                    'symbol' => $this->unit->symbol,
-                ] : null;
-            }),
-            'variants' => ProductVariantResource::collection($this->whenLoaded('variants')),
             'modifiers' => $this->whenLoaded('modifiers', function () {
                 return $this->modifiers->map(function ($modifier) {
                     return [
                         'id' => $modifier->id,
                         'name' => $modifier->name,
-                        'display_name' => $modifier->display_name,
-                        'type' => $modifier->type?->value,
-                        'type_title' => $modifier->type?->title_fa,
-                        'price' => $modifier->price,
                         'pivot' => [
                             'is_required' => $modifier->pivot->is_required ?? false,
                             'sort_order' => $modifier->pivot->sort_order ?? 0,
                         ],
-                    ];
-                });
-            }),
-            'tags' => $this->whenLoaded('tags', function () {
-                return $this->tags->map(function ($tag) {
-                    return [
-                        'id' => $tag->id,
-                        'name' => $tag->name,
-                        'slug' => $tag->slug,
-                        'color' => $tag->color,
                     ];
                 });
             }),

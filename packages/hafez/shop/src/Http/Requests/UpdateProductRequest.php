@@ -44,13 +44,6 @@ class UpdateProductRequest extends FormRequest
             'modifiers.*.id' => ['required', 'uuid', 'exists:shop_modifiers,id'],
             'modifiers.*.is_required' => ['nullable', 'boolean'],
             'modifiers.*.sort_order' => ['nullable', 'integer', 'min:0'],
-            'variants' => ['nullable', 'array'],
-            'variants.*.name' => ['required_with:variants', 'string', 'max:255'],
-            'variants.*.price' => ['required_with:variants', 'numeric', 'min:0'],
-            'variants.*.stock_quantity' => ['nullable', 'integer', 'min:0'],
-            'variants.*.sku' => ['nullable', 'string', 'max:100'],
-            'tag_ids' => ['nullable', 'array'],
-            'tag_ids.*' => ['uuid', 'exists:shop_product_tags,id'],
         ];
     }
 
