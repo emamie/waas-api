@@ -156,6 +156,14 @@ class Customer extends Model
     }
 
     /**
+     * Get orders for this customer
+     */
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class, 'customer_id');
+    }
+
+    /**
      * Scope for active customers
      */
     public function scopeActive($query)

@@ -405,6 +405,36 @@ class CustomerAccountController extends Controller
         }
     }
 
+    #[OA\Get(
+        path: "/api/shop/admin/v1/customers/{customer_id}/accounts",
+        summary: "Get a paginated list of customer accounts by customer",
+        description: "Retrieves a paginated list of accounts for a specific customer.",
+        tags: ["Shop Admin: Customer Accounts"],
+        security: [['AdminToken' => []]],
+        operationId: "shop-admin-v1-customers-accounts-list",
+        parameters: [
+            new OA\Parameter(name: "customer_id", in: "path", required: true, schema: new OA\Schema(type: "string", format: "uuid"), example: "f47ac10b-58cc-4372-a567-0e02b2c3d479"),
+            new OA\Parameter(name: "page", in: "query", required: false, schema: new OA\Schema(type: "integer")),
+            new OA\Parameter(name: "per_page", in: "query", required: false, schema: new OA\Schema(type: "integer")),
+        ],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Success",
+                content: new OA\JsonContent(
+                    type: "object",
+                    properties: [
+                        new OA\Property(property: 'status', type: 'string', example: 'success'),
+                        new OA\Property(property: 'data', type: 'object', properties: [
+                            new OA\Property(property: "accounts", type: "array", items: new OA\Items(ref: "#/components/schemas/ShopCustomerAccount")),
+                            new OA\Property(property: 'pagination', type: 'object'),
+                        ]),
+                    ],
+                )
+            ),
+            new OA\Response(response: 500, ref: "#/components/responses/500"),
+        ]
+    )]
     public function listByCustomer(\Illuminate\Http\Request $request, string $customer_id): JsonResponse
     {
         try {
@@ -424,6 +454,38 @@ class CustomerAccountController extends Controller
         }
     }
 
+    #[OA\Post(
+        path: "/api/shop/admin/v1/customers/{customer_id}/accounts",
+        summary: "Create a new customer account for a specific customer",
+        description: "Creates a new account for a specific customer. The customer_id is taken from the URL path.",
+        tags: ["Shop Admin: Customer Accounts"],
+        security: [['AdminToken' => []]],
+        operationId: "shop-admin-v1-customers-accounts-create",
+        parameters: [
+            new OA\Parameter(name: "customer_id", in: "path", required: true, schema: new OA\Schema(type: "string", format: "uuid"), example: "f47ac10b-58cc-4372-a567-0e02b2c3d479"),
+        ],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                type: "object",
+                required: ["account_number"],
+                properties: [
+                    new OA\Property(property: "account_number", type: "string", example: "1234567890", description: "شماره حساب"),
+                    new OA\Property(property: "account_type", type: "string", nullable: true, example: "جاری"),
+                    new OA\Property(property: "bank_name", type: "string", nullable: true, example: "بانک ملی"),
+                    new OA\Property(property: "iban", type: "string", nullable: true),
+                    new OA\Property(property: "card_number", type: "string", nullable: true),
+                    new OA\Property(property: "is_default", type: "boolean", nullable: true),
+                    new OA\Property(property: "description", type: "string", nullable: true),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Account created successfully"),
+            new OA\Response(response: 422, description: "Validation error"),
+            new OA\Response(response: 500, ref: "#/components/responses/500"),
+        ]
+    )]
     public function storeForCustomer(\Illuminate\Http\Request $request, string $customer_id): JsonResponse
     {
         try {

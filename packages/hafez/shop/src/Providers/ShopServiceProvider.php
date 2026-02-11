@@ -23,6 +23,22 @@ use Hafez\Shop\Repositories\Contracts\ProductVariantRepositoryInterface;
 use Hafez\Shop\Repositories\ProductVariantRepository;
 use Hafez\Shop\Repositories\Contracts\UnitRepositoryInterface;
 use Hafez\Shop\Repositories\UnitRepository;
+use Hafez\Shop\Repositories\Contracts\ModifierRepositoryInterface;
+use Hafez\Shop\Repositories\ModifierRepository;
+use Hafez\Shop\Repositories\Contracts\DiscountRepositoryInterface;
+use Hafez\Shop\Repositories\DiscountRepository;
+use Hafez\Shop\Repositories\Contracts\OrderRepositoryInterface;
+use Hafez\Shop\Repositories\OrderRepository;
+use Hafez\Shop\Repositories\Contracts\TransactionRepositoryInterface;
+use Hafez\Shop\Repositories\TransactionRepository;
+use Hafez\Shop\Repositories\Contracts\InvoiceRepositoryInterface;
+use Hafez\Shop\Repositories\InvoiceRepository;
+use Hafez\Shop\Repositories\Contracts\RoleRepositoryInterface;
+use Hafez\Shop\Repositories\RoleRepository;
+use Hafez\Shop\Repositories\Contracts\StaffRepositoryInterface;
+use Hafez\Shop\Repositories\StaffRepository;
+use Hafez\Shop\Repositories\Contracts\TimecardRepositoryInterface;
+use Hafez\Shop\Repositories\TimecardRepository;
 
 class ShopServiceProvider extends ServiceProvider
 {
@@ -83,6 +99,46 @@ class ShopServiceProvider extends ServiceProvider
         $this->app->bind(
             UnitRepositoryInterface::class,
             UnitRepository::class
+        );
+
+        $this->app->bind(
+            ModifierRepositoryInterface::class,
+            ModifierRepository::class
+        );
+
+        $this->app->bind(
+            DiscountRepositoryInterface::class,
+            DiscountRepository::class
+        );
+
+        $this->app->bind(
+            OrderRepositoryInterface::class,
+            OrderRepository::class
+        );
+
+        $this->app->bind(
+            TransactionRepositoryInterface::class,
+            TransactionRepository::class
+        );
+
+        $this->app->bind(
+            InvoiceRepositoryInterface::class,
+            InvoiceRepository::class
+        );
+
+        $this->app->bind(
+            RoleRepositoryInterface::class,
+            RoleRepository::class
+        );
+
+        $this->app->bind(
+            StaffRepositoryInterface::class,
+            StaffRepository::class
+        );
+
+        $this->app->bind(
+            TimecardRepositoryInterface::class,
+            TimecardRepository::class
         );
     }
 

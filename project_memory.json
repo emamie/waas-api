@@ -71,6 +71,60 @@
         "routes": [
           "api.php"
         ]
+      },
+      {
+        "name": "hafez/shop",
+        "namespace": "Hafez\\Shop\\",
+        "path": "packages/hafez/shop",
+        "description": "POS and Business Management System",
+        "features": [
+          "Items & Inventory",
+          "Orders & Payments",
+          "Customers & CRM",
+          "Staff & Team Management"
+        ],
+        "models": [
+          "Brand",
+          "Category",
+          "Customer",
+          "CustomerAccount",
+          "CustomerTag",
+          "Product",
+          "ProductVariant",
+          "ProductTag",
+          "Unit",
+          "Modifier",
+          "ItemModifier",
+          "Discount",
+          "Order",
+          "OrderItem",
+          "Transaction",
+          "Invoice",
+          "Role",
+          "Staff",
+          "Timecard"
+        ],
+        "tables": [
+          "shop_brands",
+          "shop_categories",
+          "shop_customers",
+          "shop_products",
+          "shop_product_variants",
+          "shop_units",
+          "shop_modifiers",
+          "shop_item_modifier_pivot",
+          "shop_discounts",
+          "shop_orders",
+          "shop_order_items",
+          "shop_transactions",
+          "shop_invoices",
+          "shop_roles",
+          "shop_staff",
+          "shop_timecards"
+        ],
+        "routes": [
+          "api.php"
+        ]
       }
     ]
   },
@@ -330,6 +384,59 @@
           "description": "Pivot table for customers and tags",
           "connection": "pgsql"
         }
+      },
+      "hafez_shop": {
+        "shop_modifiers": {
+          "primary_key": "uuid",
+          "connection": "pgsql",
+          "soft_deletes": true
+        },
+        "shop_item_modifier_pivot": {
+          "description": "Pivot table for products and modifiers",
+          "connection": "pgsql"
+        },
+        "shop_discounts": {
+          "primary_key": "uuid",
+          "connection": "pgsql",
+          "soft_deletes": true
+        },
+        "shop_orders": {
+          "primary_key": "uuid",
+          "connection": "pgsql",
+          "relationships": ["belongsTo: Customer", "belongsTo: Staff", "hasMany: OrderItem", "hasMany: Transaction", "hasOne: Invoice"],
+          "soft_deletes": true
+        },
+        "shop_order_items": {
+          "primary_key": "uuid",
+          "connection": "pgsql",
+          "relationships": ["belongsTo: Order", "belongsTo: Product", "belongsTo: ProductVariant"]
+        },
+        "shop_transactions": {
+          "primary_key": "uuid",
+          "connection": "pgsql",
+          "soft_deletes": true
+        },
+        "shop_invoices": {
+          "primary_key": "uuid",
+          "connection": "pgsql",
+          "soft_deletes": true
+        },
+        "shop_roles": {
+          "primary_key": "uuid",
+          "connection": "pgsql",
+          "soft_deletes": true
+        },
+        "shop_staff": {
+          "primary_key": "uuid",
+          "connection": "pgsql",
+          "relationships": ["belongsTo: Role", "hasMany: Timecard"],
+          "soft_deletes": true
+        },
+        "shop_timecards": {
+          "primary_key": "uuid",
+          "connection": "pgsql",
+          "relationships": ["belongsTo: Staff"]
+        }
       }
     }
   },
@@ -354,7 +461,8 @@
       "legacy": "/api/auth/",
       "package_prefixes": {
         "emamie/trader": "api/trader",
-        "hafez/waas": "api/waas"
+        "hafez/waas": "api/waas",
+        "hafez/shop": "api/shop"
       }
     },
     "authentication": {
@@ -397,6 +505,18 @@
     "hafez_waas": [
       "CustomerTypeEnum",
       "CustomerStatusEnum"
+    ],
+    "hafez_shop": [
+      "ModifierTypeEnum",
+      "DiscountTypeEnum",
+      "OrderStatusEnum",
+      "FulfillmentTypeEnum",
+      "PaymentStatusEnum",
+      "PaymentMethodEnum",
+      "TransactionStatusEnum",
+      "InvoiceStatusEnum",
+      "StaffStatusEnum",
+      "TimecardStatusEnum"
     ]
   },
   "default_settings": {
@@ -577,7 +697,7 @@
       "5. Add new entity to package's models and tables sections",
       "6. Verify JSON validity after updates"
     ],
-    "last_updated": "2025-01-10",
+    "last_updated": "2026-02-10",
     "note": "AI assistant should proactively update this file when detecting changes during development, especially when creating new entities"
   }
 }
