@@ -1,5 +1,5 @@
-# Use the official PHP image with FPM (via Runflare Docker mirror)
-FROM mirror-docker.runflare.com/php:8.3-fpm-alpine
+# Use the official PHP image with FPM (via Arvan Docker mirror)
+FROM docker.arvancloud.ir/php:8.3-fpm-alpine
 
 # Set working directory
 WORKDIR /var/www/html
@@ -64,8 +64,8 @@ RUN docker-php-ext-install \
 # Clean up build dependencies
 RUN apk del $PHPIZE_DEPS
 
-# Install Composer (via Runflare Docker mirror)
-COPY --from=mirror-docker.runflare.com/composer:latest /usr/bin/composer /usr/bin/composer
+# Install Composer (via Arvan Docker mirror)
+COPY --from=docker.arvancloud.ir/composer:latest /usr/bin/composer /usr/bin/composer
 
 # Configure Composer to use Runflare Packagist mirror
 RUN composer config -g repo.packagist composer https://mirror-composer.runflare.com
