@@ -15,7 +15,7 @@ use Emamie\Trader\Http\Middleware\SysAdmin;
 |--------------------------------------------------------------------------
 |
 | These routes act as an intermediary between the frontend and the
-| external OtoTrader API (https://api.ototrader.ir/)
+| external OtoTrader API (http://api.ototrader.ir/)
 |
 */
 

@@ -1,11 +1,11 @@
 # OtoTrader API Proxy Setup
 
-This package includes an intermediary/proxy service that forwards requests from your Laravel application to the external OtoTrader API at `https://api.ototrader.ir/`.
+This package includes an intermediary/proxy service that forwards requests from your Laravel application to the external OtoTrader API at `http://api.ototrader.ir/`.
 
 ## Architecture
 
 ```
-Frontend → Laravel API (emamie/trader) → External API (https://api.ototrader.ir/)
+Frontend → Laravel API (emamie/trader) → External API (http://api.ototrader.ir/)
 ```
 
 Instead of the frontend directly calling the external API, all requests go through your Laravel application, which provides:
@@ -23,7 +23,7 @@ Instead of the frontend directly calling the external API, all requests go throu
 Add these environment variables to your `.env` file:
 
 ```env
-OTOTRADER_API_URL=https://api.ototrader.ir
+OTOTRADER_API_URL=http://api.ototrader.ir
 OTOTRADER_API_TIMEOUT=30
 ```
 
@@ -103,7 +103,7 @@ For endpoints that don't require authentication (like Login, Register), the toke
 ### Frontend Request (Before)
 ```javascript
 // Direct call to external API
-fetch('https://api.ototrader.ir/api/Account/Login', {
+fetch('http://api.ototrader.ir/api/Account/Login', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
