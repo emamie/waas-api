@@ -340,6 +340,7 @@ class AccountController extends Controller
 
             // Check if user is admin (has active session in Redis)
             $isAdmin = false;
+            $mobile = null;
             if ($token && $responseData !== null) {
                 try {
                     Log::info('GetProfile: Starting admin check', [
@@ -372,6 +373,20 @@ class AccountController extends Controller
                     Log::info('GetProfile: Mobile normalized', [
                         'mobile_normalized' => $mobile,
                     ]);
+                    
+                    // Store token_mobile in Redis for SysAdmin middleware (and refresh if expired)
+                    if ($mobile) {
+                        $tokenToStore = trim($token ?? '', '"\'');
+                        if ($tokenToStore) {
+                            $tokenMobileKey = "token_mobile:{$tokenToStore}";
+                            $ttl = config('trader.admin_session_ttl', 86400);
+                            Redis::setex($tokenMobileKey, $ttl, $mobile);
+                            Log::debug('GetProfile: Token to mobile mapping stored in Redis', [
+                                'token_mobile_key' => $tokenMobileKey,
+                                'mobile' => $mobile,
+                            ]);
+                        }
+                    }
                     
                     if ($mobile) {
                         // Get current host
@@ -477,16 +492,19 @@ class AccountController extends Controller
                 ]);
             }
 
-            // Get sysadmin status from middleware
+            // Get sysadmin status (from middleware if available, or check mobile from response)
             $isSysAdmin = $request->attributes->get('sysadmin', false);
+            if (!$isSysAdmin && isset($mobile) && $mobile) {
+                $isSysAdmin = $this->isSysAdmin($mobile);
+            }
 
             // Add is_admin and is_sysadmin fields to response if it's an array or object
             if (is_array($responseData)) {
                 $responseData['is_admin'] = $isAdmin;
-                $responseData['is_sysadmin'] = true;//$isSysAdmin;
+                $responseData['is_sysadmin'] = $isSysAdmin;
             } elseif (is_object($responseData)) {
                 $responseData->is_admin = $isAdmin;
-                $responseData->is_sysadmin = true;//$isSysAdmin;
+                $responseData->is_sysadmin = $isSysAdmin;
             }
 
             return response()->json($responseData, $statusCode);

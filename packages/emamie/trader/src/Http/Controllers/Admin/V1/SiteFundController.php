@@ -23,7 +23,7 @@ use Exception;
         new OA\Property(property: "uuid", type: "string", format: "uuid", example: "550e8400-e29b-41d4-a716-446655440000"),
         new OA\Property(property: "site_id", type: "string", format: "uuid", example: "550e8400-e29b-41d4-a716-446655440000"),
         new OA\Property(property: "etf_id", type: "integer", example: 2),
-        new OA\Property(property: "title", type: "string", example: "صندوق تتر"),
+        new OA\Property(property: "title", type: "string", example: "گنجینه تتر"),
         new OA\Property(property: "type", type: "string", example: "Tether"),
         new OA\Property(property: "type_id", type: "integer", example: 1),
         new OA\Property(property: "type_title_fa", type: "string", example: "تتر"),
@@ -197,13 +197,13 @@ class SiteFundController extends Controller
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(
-                required: ["etf_id", "title", "type", "status", "display_order"],
+                required: ["etf_id"],
                 properties: [
-                    new OA\Property(property: "etf_id", type: "integer", example: 2, description: "ETF ID from API"),
-                    new OA\Property(property: "title", type: "string", example: "صندوق تتر"),
-                    new OA\Property(property: "type", type: "integer", example: 1, description: "1=Tether, 2=Gold, 3=Bitcoin"),
-                    new OA\Property(property: "status", type: "integer", example: 1, description: "1=Active, 2=Inactive, 3=ComingSoon"),
-                    new OA\Property(property: "display_order", type: "integer", example: 1, description: "Display order (1-4)"),
+                    new OA\Property(property: "etf_id", type: "integer", example: 14, description: "ETF ID from API (required)"),
+                    new OA\Property(property: "title", type: "string", example: "گنجینه BAF", description: "Fund title (optional, defaults to 'گنجینه {ETF name}' from API)"),
+                    new OA\Property(property: "type", type: "integer", example: 3, description: "Fund type (optional, defaults to 3=Bitcoin): 1=Tether, 2=Gold, 3=Bitcoin"),
+                    new OA\Property(property: "status", type: "integer", example: 2, description: "Fund status (optional, defaults to 2=Inactive): 1=Active, 2=Inactive, 3=ComingSoon"),
+                    new OA\Property(property: "display_order", type: "integer", example: 1, description: "Display order (optional, defaults to next available 1-4)"),
                 ]
             )
         ),
@@ -216,7 +216,7 @@ class SiteFundController extends Controller
                     properties: [
                         new OA\Property(property: "status", type: "string", example: "success"),
                         new OA\Property(property: "code", type: "integer", example: 200),
-                        new OA\Property(property: "message", type: "string", example: "صندوق با موفقیت ایجاد شد"),
+                        new OA\Property(property: "message", type: "string", example: "گنجینه با موفقیت ایجاد شد"),
                         new OA\Property(property: "data", ref: "#/components/schemas/SiteFund"),
                     ]
                 )
@@ -232,7 +232,7 @@ class SiteFundController extends Controller
 
             return ApiResponseClass::sendResponse(
                 new SiteFundResource($siteFund),
-                'صندوق با موفقیت ایجاد شد'
+                'گنجینه با موفقیت ایجاد شد'
             );
         } catch (Exception $e) {
             return ApiResponseClass::sendError($e->getMessage(), 500);
@@ -325,7 +325,7 @@ class SiteFundController extends Controller
             content: new OA\JsonContent(
                 properties: [
                     new OA\Property(property: "etf_id", type: "integer", example: 2),
-                    new OA\Property(property: "title", type: "string", example: "صندوق تتر به‌روزرسانی شده"),
+                    new OA\Property(property: "title", type: "string", example: "گنجینه تتر به‌روزرسانی شده"),
                     new OA\Property(property: "type", type: "integer", example: 1),
                     new OA\Property(property: "status", type: "integer", example: 1),
                     new OA\Property(property: "display_order", type: "integer", example: 1),
@@ -341,7 +341,7 @@ class SiteFundController extends Controller
                     properties: [
                         new OA\Property(property: "status", type: "string", example: "success"),
                         new OA\Property(property: "code", type: "integer", example: 200),
-                        new OA\Property(property: "message", type: "string", example: "صندوق با موفقیت به‌روزرسانی شد"),
+                        new OA\Property(property: "message", type: "string", example: "گنجینه با موفقیت به‌روزرسانی شد"),
                         new OA\Property(property: "data", ref: "#/components/schemas/SiteFund"),
                     ]
                 )
@@ -366,7 +366,7 @@ class SiteFundController extends Controller
 
             return ApiResponseClass::sendResponse(
                 new SiteFundResource($siteFund),
-                'صندوق با موفقیت به‌روزرسانی شد'
+                'گنجینه با موفقیت به‌روزرسانی شد'
             );
         } catch (Exception $e) {
             return ApiResponseClass::sendError($e->getMessage(), 500);
@@ -398,7 +398,7 @@ class SiteFundController extends Controller
                     properties: [
                         new OA\Property(property: "status", type: "string", example: "success"),
                         new OA\Property(property: "code", type: "integer", example: 200),
-                        new OA\Property(property: "message", type: "string", example: "صندوق با موفقیت حذف شد"),
+                        new OA\Property(property: "message", type: "string", example: "گنجینه با موفقیت حذف شد"),
                     ]
                 )
             ),
@@ -419,7 +419,7 @@ class SiteFundController extends Controller
 
             $this->siteFundService->deleteSiteFund($id);
 
-            return ApiResponseClass::sendResponse([], 'صندوق با موفقیت حذف شد');
+            return ApiResponseClass::sendResponse([], 'گنجینه با موفقیت حذف شد');
         } catch (Exception $e) {
             return ApiResponseClass::sendError($e->getMessage(), 500);
         }

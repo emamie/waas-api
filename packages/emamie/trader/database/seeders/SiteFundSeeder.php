@@ -25,7 +25,7 @@ class SiteFundSeeder extends Seeder
             [
                 'site_id' => $site->id,
                 'etf_id' => 2, // MOJ
-                'title' => 'صندوق تتر',
+                'title' => 'گنجینه تتر',
                 'type' => 1, // Tether
                 'status' => 1, // Active
                 'display_order' => 1,
@@ -33,7 +33,7 @@ class SiteFundSeeder extends Seeder
             [
                 'site_id' => $site->id,
                 'etf_id' => 4, // ZEN
-                'title' => 'صندوق گلد',
+                'title' => 'گنجینه گلد',
                 'type' => 2, // Gold
                 'status' => 1, // Active
                 'display_order' => 2,
@@ -41,7 +41,7 @@ class SiteFundSeeder extends Seeder
             [
                 'site_id' => $site->id,
                 'etf_id' => 6, // SET
-                'title' => 'صندوق بیت کوین',
+                'title' => 'گنجینه بیت کوین',
                 'type' => 3, // Bitcoin
                 'status' => 1, // Active
                 'display_order' => 3,

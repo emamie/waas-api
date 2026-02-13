@@ -3,6 +3,7 @@
 namespace Emamie\Trader\Http\Middleware;
 
 use Closure;
+use Emamie\Trader\Classes\ApiResponseClass;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
@@ -21,16 +22,14 @@ class SysAdmin
     /**
      * Handle an incoming request.
      *
-     * Check if the current user (from JWT token) is a system admin
-     * and add sysadmin status to request attributes
+     * Check if the current user (from JWT token) is a system admin.
+     * Blocks access with 401/403 if not authorized.
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         try {
-            $isSysAdmin = false;
-            
             // Get bearer token from request
             $token = $request->attributes->get('bearer_token');
             
@@ -43,30 +42,41 @@ class SysAdmin
                 $token = trim($token, '"\'');
             }
             
-            if ($token) {
-                // Get mobile from Redis using token
-                $mobile = $this->getMobileFromRedis($token);
-                
-                if ($mobile) {
-                    $normalizedMobile = $this->normalizeMobile($mobile);
-                    $isSysAdmin = $normalizedMobile && in_array($normalizedMobile, self::SYS_ADMIN_PHONES);
-                }
+            if (!$token) {
+                Log::warning('SysAdmin: No token provided');
+                return ApiResponseClass::sendError('توکن احراز هویت ارسال نشده است.', 401);
+            }
+            
+            // Get mobile from Redis using token
+            $mobile = $this->getMobileFromRedis($token);
+            
+            if (!$mobile) {
+                Log::warning('SysAdmin: Mobile not found in Redis for token', [
+                    'token_preview' => substr($token, 0, 20) . '...',
+                ]);
+                return ApiResponseClass::sendError('دسترسی به مدیریت سیستم امکان‌پذیر نیست. لطفاً مجدداً وارد شوید.', 403);
+            }
+            
+            $normalizedMobile = $this->normalizeMobile($mobile);
+            $isSysAdmin = $normalizedMobile && in_array($normalizedMobile, self::SYS_ADMIN_PHONES);
+            
+            if (!$isSysAdmin) {
+                Log::warning('SysAdmin: Mobile not in sysadmin list', [
+                    'mobile' => $normalizedMobile ?? $mobile,
+                ]);
+                return ApiResponseClass::sendError('شما دسترسی به مدیریت سیستم را ندارید.', 403);
             }
             
             // Add sysadmin status to request attributes
-            $request->attributes->set('sysadmin', $isSysAdmin);
+            $request->attributes->set('sysadmin', true);
             
             return $next($request);
         } catch (\Exception $e) {
-            // Log error but don't fail the request
             Log::warning('Failed to check sysadmin status', [
                 'error' => $e->getMessage(),
             ]);
             
-            // Set sysadmin to false on error
-            $request->attributes->set('sysadmin', false);
-            
-            return $next($request);
+            return ApiResponseClass::sendError('خطا در بررسی دسترسی مدیریت سیستم.', 403);
         }
     }
 

@@ -34,9 +34,9 @@ class ReorderSiteFundRequest extends FormRequest
         return [
             'fund_ids.required' => 'ترتیب گنجینه‌ها الزامی است.',
             'fund_ids.array' => 'ترتیب گنجینه‌ها باید آرایه باشد.',
-            'fund_ids.min' => 'حداقل یک صندوق باید در ترتیب قرار گیرد.',
-            'fund_ids.max' => 'حداکثر 4 صندوق در ترتیب مجاز است.',
-            'fund_ids.*.uuid' => 'شناسه صندوق معتبر نیست.',
+            'fund_ids.min' => 'حداقل یک گنجینه باید در ترتیب قرار گیرد.',
+            'fund_ids.max' => 'حداکثر 4 گنجینه در ترتیب مجاز است.',
+            'fund_ids.*.uuid' => 'شناسه گنجینه معتبر نیست.',
             'fund_ids.*.exists' => 'یکی از گنجینه‌ها یافت نشد.',
         ];
     }
