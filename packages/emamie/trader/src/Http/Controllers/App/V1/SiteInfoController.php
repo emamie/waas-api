@@ -51,6 +51,11 @@ class SiteInfoController extends Controller
                 ], 404);
             }
 
+            // Load site funds (exclude inactive, order by display_order)
+            $site->load(['siteFunds' => function ($q) {
+                $q->whereIn('status', [1, 3])->orderBy('display_order');
+            }]);
+
             return ApiResponseClass::sendResponse(
                 new SiteResource($site),
                 'Site information retrieved successfully'

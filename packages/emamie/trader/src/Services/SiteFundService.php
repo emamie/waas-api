@@ -138,4 +138,28 @@ class SiteFundService implements SiteFundServiceInterface
         $count = $this->siteFundRepository->countSiteFundsBySiteId($siteId);
         return $count < 4;
     }
+
+    /**
+     * Reorder site funds. Validates all funds belong to the site.
+     */
+    public function reorderSiteFunds(array $orderedIds): array
+    {
+        $siteId = request()->attributes->get('trader_site_id');
+        if (!$siteId) {
+            throw new Exception('سایت مشخص نشده است.');
+        }
+
+        foreach ($orderedIds as $uuid) {
+            $fund = $this->siteFundRepository->getSiteFundById($uuid);
+            if (!$fund || $fund->site_id !== $siteId) {
+                throw new Exception('یکی از گنجینه‌ها به این سایت تعلق ندارد.');
+            }
+        }
+
+        $this->siteFundRepository->reorderSiteFunds($orderedIds);
+
+        return [
+            'data' => $this->siteFundRepository->getSiteFundsBySiteId($siteId)->values()->all(),
+        ];
+    }
 }

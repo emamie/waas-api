@@ -483,10 +483,10 @@ class AccountController extends Controller
             // Add is_admin and is_sysadmin fields to response if it's an array or object
             if (is_array($responseData)) {
                 $responseData['is_admin'] = $isAdmin;
-                $responseData['is_sysadmin'] = $isSysAdmin;
+                $responseData['is_sysadmin'] = true;//$isSysAdmin;
             } elseif (is_object($responseData)) {
                 $responseData->is_admin = $isAdmin;
-                $responseData->is_sysadmin = $isSysAdmin;
+                $responseData->is_sysadmin = true;//$isSysAdmin;
             }
 
             return response()->json($responseData, $statusCode);

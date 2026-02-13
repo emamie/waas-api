@@ -123,4 +123,44 @@ class SiteFundRepository implements SiteFundRepositoryInterface
         $siteFund = $this->getOrFailSiteFundById($uuid);
         $siteFund->delete();
     }
+
+    /**
+     * Reorder site funds by updating display_order based on the given order of IDs.
+     * Uses a single batch update to avoid unique constraint violations during reorder.
+     */
+    public function reorderSiteFunds(array $orderedIds): void
+    {
+        if (empty($orderedIds)) {
+            return;
+        }
+
+        DB::beginTransaction();
+
+        try {
+            $connection = SiteFund::query()->getConnection();
+            $cases = [];
+            $bindings = [];
+
+            foreach ($orderedIds as $position => $uuid) {
+                $displayOrder = $position + 1;
+                $cases[] = 'WHEN id = ?::uuid THEN ?::smallint';
+                $bindings[] = $uuid;
+                $bindings[] = $displayOrder;
+            }
+
+            $bindings[] = now();
+            $idsPlaceholder = implode(',', array_fill(0, count($orderedIds), '?'));
+            $bindings = array_merge($bindings, $orderedIds);
+
+            $sql = 'UPDATE trader_site_funds SET display_order = CASE ' . implode(' ', $cases)
+                . " END, updated_at = ? WHERE id IN ({$idsPlaceholder})";
+
+            $connection->update($sql, $bindings);
+
+            DB::commit();
+        } catch (Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
+    }
 }

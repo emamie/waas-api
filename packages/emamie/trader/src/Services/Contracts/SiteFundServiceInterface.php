@@ -41,4 +41,11 @@ interface SiteFundServiceInterface
      * Check if site can add more funds (max 4)
      */
     public function canAddMoreFunds(string $siteId): bool;
+
+    /**
+     * Reorder site funds. Validates all funds belong to the site.
+     *
+     * @param  array<string>  $orderedIds  Array of fund UUIDs in desired order
+     */
+    public function reorderSiteFunds(array $orderedIds): array;
 }

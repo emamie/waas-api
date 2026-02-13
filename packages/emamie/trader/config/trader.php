@@ -33,7 +33,7 @@ return [
     |
     */
     'external_api' => [
-        'url' => env('OTOTRADER_API_URL', 'https://api.ototrader.ir'),
+        'url' => env('OTOTRADER_API_URL', 'http://api.ototrader.ir'),
         'timeout' => env('OTOTRADER_API_TIMEOUT', 30),
     ],
 

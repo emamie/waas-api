@@ -104,6 +104,14 @@ class Site extends Model
     }
 
     /**
+     * Get the site funds for this site
+     */
+    public function siteFunds()
+    {
+        return $this->hasMany(\Emamie\Trader\Models\SiteFund::class, 'site_id');
+    }
+
+    /**
      * Check if this is the main domain
      */
     public function isMainDomain(): bool

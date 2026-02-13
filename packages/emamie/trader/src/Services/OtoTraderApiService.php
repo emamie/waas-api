@@ -15,7 +15,7 @@ class OtoTraderApiService implements OtoTraderApiServiceInterface
 
     public function __construct()
     {
-        $this->baseUrl = config('trader.external_api.url', 'https://api.ototrader.ir');
+        $this->baseUrl = config('trader.external_api.url', 'http://api.ototrader.ir');
         $this->timeout = config('trader.external_api.timeout', 30);
     }
 

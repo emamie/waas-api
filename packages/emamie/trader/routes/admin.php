@@ -28,12 +28,13 @@ Route::middleware(['api', ExtractBearerToken::class, AuthorizeSiteOwner::class])
             Route::patch('settings', 'update')->name('admin.site.settings.patch');
         });
 
-        // Site Funds Routes
-        Route::prefix('site-funds')->controller(SiteFundController::class)->group(function () {
-            Route::get('/', 'list')->name('admin.site-funds.list');
-            Route::post('/', 'store')->name('admin.site-funds.store');
-            Route::get('{id}', 'single')->name('admin.site-funds.single')->whereUuid('id');
-            Route::put('{id}', 'update')->name('admin.site-funds.update')->whereUuid('id');
-            Route::delete('{id}', 'delete')->name('admin.site-funds.delete')->whereUuid('id');
+        // Site Funds Routes (nested under site: site/funds)
+        Route::prefix('site/funds')->controller(SiteFundController::class)->group(function () {
+            Route::get('/', 'list')->name('admin.site.funds.list');
+            Route::post('/', 'store')->name('admin.site.funds.store');
+            Route::put('reorder', 'reorder')->name('admin.site.funds.reorder');
+            Route::get('{id}', 'single')->name('admin.site.funds.single')->whereUuid('id');
+            Route::put('{id}', 'update')->name('admin.site.funds.update')->whereUuid('id');
+            Route::delete('{id}', 'delete')->name('admin.site.funds.delete')->whereUuid('id');
         });
     });

@@ -48,4 +48,11 @@ interface SiteFundRepositoryInterface
      * Delete site fund (soft delete)
      */
     public function deleteSiteFund(string $uuid): void;
+
+    /**
+     * Reorder site funds by updating display_order based on the given order of IDs
+     *
+     * @param  array<string>  $orderedIds  Array of fund UUIDs in desired order
+     */
+    public function reorderSiteFunds(array $orderedIds): void;
 }

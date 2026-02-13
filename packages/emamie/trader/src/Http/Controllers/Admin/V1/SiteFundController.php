@@ -7,6 +7,7 @@ use Emamie\Trader\Http\Controllers\Controller;
 use Emamie\Trader\Http\Resources\SiteFundResource;
 use Emamie\Trader\Http\Requests\StoreSiteFundRequest;
 use Emamie\Trader\Http\Requests\UpdateSiteFundRequest;
+use Emamie\Trader\Http\Requests\ReorderSiteFundRequest;
 use Emamie\Trader\Services\Contracts\SiteFundServiceInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -232,6 +233,71 @@ class SiteFundController extends Controller
             return ApiResponseClass::sendResponse(
                 new SiteFundResource($siteFund),
                 'صندوق با موفقیت ایجاد شد'
+            );
+        } catch (Exception $e) {
+            return ApiResponseClass::sendError($e->getMessage(), 500);
+        }
+    }
+
+    #[OA\Put(
+        path: "/api/v1/admin/site-funds/reorder",
+        summary: "Reorder site funds",
+        description: "Updates the display order of site funds. Pass an array of fund UUIDs in the desired order.",
+        tags: ["Admin: Site Funds"],
+        security: [['AdminToken' => []]],
+        operationId: "admin-v1-site-funds-reorder",
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ["fund_ids"],
+                properties: [
+                    new OA\Property(
+                        property: "fund_ids",
+                        type: "array",
+                        description: "Array of fund UUIDs in desired order (first = display_order 1)",
+                        items: new OA\Items(type: "string", format: "uuid")
+                    ),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Success",
+                content: new OA\JsonContent(
+                    type: "object",
+                    properties: [
+                        new OA\Property(property: "status", type: "string", example: "success"),
+                        new OA\Property(property: "code", type: "integer", example: 200),
+                        new OA\Property(property: "message", type: "string", example: "ترتیب گنجینه‌ها با موفقیت به‌روزرسانی شد"),
+                        new OA\Property(
+                            property: "data",
+                            type: "object",
+                            properties: [
+                                new OA\Property(
+                                    property: "data",
+                                    type: "array",
+                                    items: new OA\Items(ref: "#/components/schemas/SiteFund")
+                                ),
+                            ]
+                        ),
+                    ]
+                )
+            ),
+            new OA\Response(response: 422, description: "Validation error"),
+            new OA\Response(response: 500, ref: "#/components/responses/500"),
+        ]
+    )]
+    public function reorder(ReorderSiteFundRequest $request): JsonResponse
+    {
+        try {
+            $result = $this->siteFundService->reorderSiteFunds($request->validated()['fund_ids']);
+
+            $data = collect($result['data'])->map(fn ($fund) => new SiteFundResource($fund))->values()->all();
+
+            return ApiResponseClass::sendResponse(
+                ['data' => $data],
+                'ترتیب گنجینه‌ها با موفقیت به‌روزرسانی شد'
             );
         } catch (Exception $e) {
             return ApiResponseClass::sendError($e->getMessage(), 500);
