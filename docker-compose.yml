@@ -68,7 +68,7 @@ services:
 
        
   redis_main:
-    image: docker.arvancloud.ir/redis:alpine
+    image: mirror-docker.runflare.com/redis:alpine
     container_name: ${APP_REDIS_NAME}
     restart: always
     environment:
@@ -90,7 +90,7 @@ services:
       - waas-main
 
   pg_main:
-    image: docker.arvancloud.ir/postgres:15-alpine
+    image: mirror-docker.runflare.com/postgres:15-alpine
     container_name: ${DB_HOST}
     restart: always
     environment:

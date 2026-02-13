@@ -1,5 +1,5 @@
-# Use the official PHP image with FPM
-FROM docker.arvancloud.ir/php:8.3-fpm-alpine
+# Use the official PHP image with FPM (via Runflare Docker mirror)
+FROM mirror-docker.runflare.com/php:8.3-fpm-alpine
 
 # Set working directory
 WORKDIR /var/www/html
@@ -7,6 +7,9 @@ WORKDIR /var/www/html
 # Build arguments for proxy
 ARG HTTP_PROXY
 ARG HTTPS_PROXY=$HTTP_PROXY
+
+# Configure Alpine to use Runflare mirror
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirror-linux.runflare.com/g' /etc/apk/repositories
 
 # Install system dependencies and build tools
 RUN apk update \
@@ -32,17 +35,12 @@ RUN apk update \
         linux-headers \
         $PHPIZE_DEPS
 
-# Install PHP extensions via pinned PECL tarballs (bypass REST metadata fetch)
-ENV REDIS_PECL_VERSION=6.0.2 \
-    TIMEZONEDB_PECL_VERSION=2025.2
-
-RUN set -eux; \
-    curl -fsSL https://pecl.php.net/get/redis-${REDIS_PECL_VERSION}.tgz -o /tmp/redis.tgz; \
-    curl -fsSL https://pecl.php.net/get/timezonedb-${TIMEZONEDB_PECL_VERSION}.tgz -o /tmp/timezonedb.tgz; \
-    pecl install /tmp/redis.tgz; \
-    pecl install /tmp/timezonedb.tgz; \
-    docker-php-ext-enable redis timezonedb; \
-    rm -f /tmp/redis.tgz /tmp/timezonedb.tgz
+# Install PHP extensions via pre-downloaded PECL tarballs (no internet required)
+COPY docker/pecl/redis-6.0.2.tgz docker/pecl/timezonedb-2025.2.tgz /tmp/
+RUN pecl install /tmp/redis-6.0.2.tgz \
+    && pecl install /tmp/timezonedb-2025.2.tgz \
+    && docker-php-ext-enable redis timezonedb \
+    && rm -f /tmp/redis-6.0.2.tgz /tmp/timezonedb-2025.2.tgz
 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd
@@ -66,8 +64,11 @@ RUN docker-php-ext-install \
 # Clean up build dependencies
 RUN apk del $PHPIZE_DEPS
 
-# Install Composer
-COPY --from=docker.arvancloud.ir/composer:latest /usr/bin/composer /usr/bin/composer
+# Install Composer (via Runflare Docker mirror)
+COPY --from=mirror-docker.runflare.com/composer:latest /usr/bin/composer /usr/bin/composer
+
+# Configure Composer to use Runflare Packagist mirror
+RUN composer config -g repo.packagist composer https://mirror-composer.runflare.com
 
 # Copy the existing application directory contents
 COPY . .
