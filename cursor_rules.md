@@ -42,7 +42,6 @@ packages/
 ```
 
 ### 3. Current Packages
-- `emamie/trader` - Trading functionality with multi-tenant RLS support
 - `hafez/waas` - Website as a Service (WAAS) functionality
 
 ### 4. Database: PostgreSQL
@@ -239,8 +238,8 @@ php artisan package:publish {package} [options]
 ```
 
 **Package Names:**
-- Short names: `waas`, `trader`, `base`, `storage`
-- Full names: `hafez/waas`, `emamie/trader`, `emamie/base`, `emamie/storage`
+- Short names: `waas`, `shop`, `base`, `storage`
+- Full names: `hafez/waas`, `hafez/shop`, `emamie/base`, `emamie/storage`
 
 **Options:**
 - `--config` - Publish configuration files only
@@ -261,7 +260,7 @@ php artisan package:publish waas --migrate --seed
 php artisan package:publish waas --seed
 
 # Run migrations only
-php artisan package:publish trader --migrate
+php artisan package:publish waas --migrate
 
 # Publish config files only
 php artisan package:publish waas --config

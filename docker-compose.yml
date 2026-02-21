@@ -64,8 +64,6 @@ services:
         condition: service_started
     networks:
       - waas-main
-    extra_hosts:
-      - "api.ototrader.ir:188.40.15.10"
 
        
   redis_main:

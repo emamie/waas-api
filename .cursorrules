@@ -44,7 +44,6 @@ packages/
 ```
 
 ### 3. Current Packages
-- `emamie/trader` - Trading functionality with multi-tenant RLS support
 - `hafez/waas` - Website as a Service (WAAS) functionality
 
 ### 4. Database: PostgreSQL
@@ -286,7 +285,7 @@ All error API responses MUST follow this format:
 **When creating a new entity, ALWAYS follow this complete workflow in a package:**
 
 #### Step 1: Determine Target Package
-- Identify which package the entity belongs to (`emamie/trader` or `hafez/waas`)
+- Identify which package the entity belongs to (`hafez/waas` or `hafez/shop`)
 - If creating a new package, follow package creation workflow first
 
 #### Step 2: Create Migration

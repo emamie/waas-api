@@ -1,703 +1,646 @@
 {
-  "project": {
-    "name": "WAAS API",
-    "description": "Hafez Website as a Service API",
-    "framework": "Laravel 12",
-    "php_version": "^8.2",
-    "database": "PostgreSQL",
-    "architecture": "Package-based monorepo"
-  },
-  "packages": {
-    "structure": {
-      "base_path": "packages",
-      "pattern": "{vendor}/{package-name}",
-      "development_location": "packages/",
-      "main_app_location": "app/ (minimal - core logic only)"
+    "project": {
+        "name": "WAAS API",
+        "description": "Hafez Website as a Service API",
+        "framework": "Laravel 12",
+        "php_version": "^8.2",
+        "database": "PostgreSQL",
+        "architecture": "Package-based monorepo"
     },
-    "active_packages": [
-      {
-        "name": "emamie/trader",
-        "namespace": "Emamie\\Trader\\",
-        "path": "packages/emamie/trader",
-        "description": "Trading functionality with multi-tenant RLS support",
-        "features": [
-          "OpenAPI/Swagger documentation",
-          "Repository pattern",
-          "Service layer architecture",
-          "Enum support with translations",
-          "UUID primary keys",
-          "Soft deletes",
-          "PostgreSQL Row Level Security (RLS)",
-          "Multi-tenant support"
-        ],
-        "models": [
-          "Site",
-          "Trade",
-          "SiteFund"
-        ],
-        "tables": [
-          "trader_sites",
-          "trader_trades",
-          "trader_site_funds"
-        ],
-        "routes": [
-          "api.php",
-          "proxy.php",
-          "web.php",
-          "admin.php"
+    "packages": {
+        "structure": {
+            "base_path": "packages",
+            "pattern": "{vendor}/{package-name}",
+            "development_location": "packages/",
+            "main_app_location": "app/ (minimal - core logic only)"
+        },
+        "active_packages": [
+            {
+                "name": "hafez/waas",
+                "namespace": "Hafez\\Waas\\",
+                "path": "packages/hafez/waas",
+                "description": "Website as a Service (WAAS) functionality",
+                "features": [
+                    "Customer management",
+                    "Customer accounts",
+                    "Customer tags"
+                ],
+                "models": [
+                    "Customer",
+                    "CustomerAccount",
+                    "CustomerTag"
+                ],
+                "tables": [
+                    "waas_customers",
+                    "waas_customer_accounts",
+                    "waas_customer_tags",
+                    "waas_customer_tag_pivot"
+                ],
+                "routes": [
+                    "api.php"
+                ]
+            },
+            {
+                "name": "hafez/shop",
+                "namespace": "Hafez\\Shop\\",
+                "path": "packages/hafez/shop",
+                "description": "POS and Business Management System",
+                "features": [
+                    "Items & Inventory",
+                    "Orders & Payments",
+                    "Customers & CRM",
+                    "Staff & Team Management"
+                ],
+                "models": [
+                    "Brand",
+                    "Category",
+                    "Customer",
+                    "CustomerAccount",
+                    "CustomerTag",
+                    "Product",
+                    "ProductVariant",
+                    "ProductTag",
+                    "Unit",
+                    "Modifier",
+                    "ItemModifier",
+                    "Discount",
+                    "Order",
+                    "OrderItem",
+                    "Transaction",
+                    "Invoice",
+                    "Role",
+                    "Staff",
+                    "Timecard"
+                ],
+                "tables": [
+                    "shop_brands",
+                    "shop_categories",
+                    "shop_customers",
+                    "shop_products",
+                    "shop_product_variants",
+                    "shop_units",
+                    "shop_modifiers",
+                    "shop_item_modifier_pivot",
+                    "shop_discounts",
+                    "shop_orders",
+                    "shop_order_items",
+                    "shop_transactions",
+                    "shop_invoices",
+                    "shop_roles",
+                    "shop_staff",
+                    "shop_timecards"
+                ],
+                "routes": [
+                    "api.php"
+                ]
+            }
         ]
-      },
-      {
-        "name": "hafez/waas",
-        "namespace": "Hafez\\Waas\\",
-        "path": "packages/hafez/waas",
-        "description": "Website as a Service (WAAS) functionality",
-        "features": [
-          "Customer management",
-          "Customer accounts",
-          "Customer tags"
-        ],
-        "models": [
-          "Customer",
-          "CustomerAccount",
-          "CustomerTag"
-        ],
-        "tables": [
-          "waas_customers",
-          "waas_customer_accounts",
-          "waas_customer_tags",
-          "waas_customer_tag_pivot"
-        ],
-        "routes": [
-          "api.php"
-        ]
-      },
-      {
-        "name": "hafez/shop",
-        "namespace": "Hafez\\Shop\\",
-        "path": "packages/hafez/shop",
-        "description": "POS and Business Management System",
-        "features": [
-          "Items & Inventory",
-          "Orders & Payments",
-          "Customers & CRM",
-          "Staff & Team Management"
-        ],
-        "models": [
-          "Brand",
-          "Category",
-          "Customer",
-          "CustomerAccount",
-          "CustomerTag",
-          "Product",
-          "ProductVariant",
-          "ProductTag",
-          "Unit",
-          "Modifier",
-          "ItemModifier",
-          "Discount",
-          "Order",
-          "OrderItem",
-          "Transaction",
-          "Invoice",
-          "Role",
-          "Staff",
-          "Timecard"
-        ],
-        "tables": [
-          "shop_brands",
-          "shop_categories",
-          "shop_customers",
-          "shop_products",
-          "shop_product_variants",
-          "shop_units",
-          "shop_modifiers",
-          "shop_item_modifier_pivot",
-          "shop_discounts",
-          "shop_orders",
-          "shop_order_items",
-          "shop_transactions",
-          "shop_invoices",
-          "shop_roles",
-          "shop_staff",
-          "shop_timecards"
-        ],
-        "routes": [
-          "api.php"
-        ]
-      }
-    ]
-  },
-  "database": {
-    "connection": "pgsql",
-    "default_connection": "pgsql",
-    "features": [
-      "UUID primary keys",
-      "JSONB columns with GIN indexes",
-      "Row Level Security (RLS)",
-      "Soft deletes",
-      "Foreign key constraints"
-    ],
-    "tables": {
-      "main_app": {
-        "users": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "columns": [
-            "uuid",
-            "mobile",
-            "username",
-            "firstname",
-            "lastname",
-            "noor_id",
-            "city_id",
-            "birth_date",
-            "gender",
-            "status",
-            "is_active",
-            "is_authenticated",
-            "mobile_verified_at",
-            "password",
-            "created_at",
-            "updated_at"
-          ],
-          "relationships": [
-            "belongsTo: City",
-            "belongsToMany: Group (via group_user pivot)"
-          ],
-          "soft_deletes": false
-        },
-        "groups": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "columns": [
-            "uuid",
-            "owner_id",
-            "name",
-            "type",
-            "status",
-            "created_at",
-            "updated_at"
-          ],
-          "relationships": [
-            "belongsTo: User (owner)",
-            "belongsToMany: User (members via group_user pivot)"
-          ],
-          "soft_deletes": false
-        },
-        "group_user": {
-          "description": "Pivot table for groups and users",
-          "columns": [
-            "group_id",
-            "user_id",
-            "role_id",
-            "verified_at",
-            "verified_by",
-            "deleted_at"
-          ],
-          "soft_deletes": true
-        },
-        "admins": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "columns": [
-            "uuid",
-            "mobile",
-            "username",
-            "firstname",
-            "lastname",
-            "password",
-            "created_at",
-            "updated_at"
-          ],
-          "soft_deletes": false
-        },
-        "admin_roles": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "description": "Admin roles within services"
-        },
-        "admin_admin_roles": {
-          "description": "Pivot table for admins and admin roles"
-        },
-        "services": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "description": "Services that admins can manage"
-        },
-        "channels": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "description": "Channels within services"
-        },
-        "departments": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "description": "Departments within channels"
-        },
-        "roles_in_group": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "description": "Roles that users can have in groups"
-        },
-        "provinces": {
-          "primary_key": "id",
-          "key_type": "integer",
-          "description": "Iranian provinces"
-        },
-        "cities": {
-          "primary_key": "id",
-          "key_type": "integer",
-          "description": "Iranian cities",
-          "relationships": [
-            "belongsTo: Province"
-          ]
-        },
-        "otps": {
-          "description": "One-time passwords for authentication"
-        }
-      },
-      "emamie_trader": {
-        "trader_sites": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "connection": "pgsql",
-          "columns": [
-            "id (UUID)",
-            "domain (unique, indexed)",
-            "owner_id (UUID, indexed)",
-            "site_title",
-            "logo",
-            "primary_color",
-            "primary_complementary_color",
-            "secondary_color",
-            "secondary_complementary_color",
-            "whatsapp_number",
-            "admin_mobile",
-            "is_main_domain (boolean, indexed)",
-            "created_at",
-            "updated_at",
-            "deleted_at"
-          ],
-          "indexes": [
-            "domain (unique)",
-            "owner_id",
-            "is_main_domain",
-            "is_main_domain + domain (composite)"
-          ],
-          "soft_deletes": true,
-          "description": "Multi-tenant sites with domain-based routing"
-        },
-        "trader_trades": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "connection": "pgsql",
-          "columns": [
-            "id (UUID)",
-            "site_id (UUID, indexed)",
-            "user_id (UUID, indexed)",
-            "symbol",
-            "type",
-            "status",
-            "quantity",
-            "price",
-            "total_amount",
-            "fee",
-            "notes",
-            "created_at",
-            "updated_at",
-            "deleted_at"
-          ],
-          "relationships": [
-            "belongsTo: Site",
-            "belongsTo: User"
-          ],
-          "rls_enabled": true,
-          "soft_deletes": true,
-          "description": "Trades with multi-tenant RLS policies"
-        }
-      },
-      "hafez_waas": {
-        "waas_customers": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "connection": "pgsql",
-          "columns": [
-            "id (UUID)",
-            "type (tinyInteger: 1=Natural, 2=Legal)",
-            "description (text)",
-            "firstname",
-            "lastname",
-            "business_name",
-            "display_name (required)",
-            "mobile (indexed)",
-            "authentication_methods (JSONB with GIN index)",
-            "access_levels (JSONB with GIN index)",
-            "password",
-            "profile_image",
-            "national_code (indexed)",
-            "economic_code",
-            "birth_certificate_number",
-            "country",
-            "province_id (indexed)",
-            "city_id (indexed)",
-            "address",
-            "postal_code",
-            "phone",
-            "email (indexed)",
-            "website",
-            "birth_date",
-            "membership_date",
-            "status (tinyInteger: 1=Active, 2=InActive, indexed)",
-            "created_at",
-            "updated_at",
-            "deleted_at"
-          ],
-          "indexes": [
-            "mobile",
-            "national_code",
-            "email",
-            "province_id",
-            "city_id",
-            "status",
-            "type + status (composite)",
-            "display_name",
-            "authentication_methods (GIN)",
-            "access_levels (GIN)"
-          ],
-          "soft_deletes": true,
-          "description": "Customers (Natural/Legal persons) with flexible JSONB fields"
-        },
-        "waas_customer_accounts": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "connection": "pgsql",
-          "description": "Customer accounts linked to customers"
-        },
-        "waas_customer_tags": {
-          "primary_key": "uuid",
-          "key_type": "string",
-          "connection": "pgsql",
-          "description": "Tags for categorizing customers"
-        },
-        "waas_customer_tag_pivot": {
-          "description": "Pivot table for customers and tags",
-          "connection": "pgsql"
-        }
-      },
-      "hafez_shop": {
-        "shop_modifiers": {
-          "primary_key": "uuid",
-          "connection": "pgsql",
-          "soft_deletes": true
-        },
-        "shop_item_modifier_pivot": {
-          "description": "Pivot table for products and modifiers",
-          "connection": "pgsql"
-        },
-        "shop_discounts": {
-          "primary_key": "uuid",
-          "connection": "pgsql",
-          "soft_deletes": true
-        },
-        "shop_orders": {
-          "primary_key": "uuid",
-          "connection": "pgsql",
-          "relationships": ["belongsTo: Customer", "belongsTo: Staff", "hasMany: OrderItem", "hasMany: Transaction", "hasOne: Invoice"],
-          "soft_deletes": true
-        },
-        "shop_order_items": {
-          "primary_key": "uuid",
-          "connection": "pgsql",
-          "relationships": ["belongsTo: Order", "belongsTo: Product", "belongsTo: ProductVariant"]
-        },
-        "shop_transactions": {
-          "primary_key": "uuid",
-          "connection": "pgsql",
-          "soft_deletes": true
-        },
-        "shop_invoices": {
-          "primary_key": "uuid",
-          "connection": "pgsql",
-          "soft_deletes": true
-        },
-        "shop_roles": {
-          "primary_key": "uuid",
-          "connection": "pgsql",
-          "soft_deletes": true
-        },
-        "shop_staff": {
-          "primary_key": "uuid",
-          "connection": "pgsql",
-          "relationships": ["belongsTo: Role", "hasMany: Timecard"],
-          "soft_deletes": true
-        },
-        "shop_timecards": {
-          "primary_key": "uuid",
-          "connection": "pgsql",
-          "relationships": ["belongsTo: Staff"]
-        }
-      }
-    }
-  },
-  "api": {
-    "versioning": "URL prefix (/v1/, /v2/)",
-    "route_structure": {
-      "package_routes": {
-        "location": "packages/{vendor}/{package}/routes/api.php",
-        "prefix_required": true,
-        "note": "All routes MUST be in packages with package prefix, NEVER in main routes/api.php"
-      },
-      "main_routes": {
-        "location": "routes/api.php",
-        "usage": "Only for legacy/system routes, NOT for package entities",
-        "note": "Package entities should NOT add routes here"
-      }
-    },
-    "routes": {
-      "system": "/system/v1/",
-      "admin": "/admin/v1/",
-      "app": "/app/v1/",
-      "legacy": "/api/auth/",
-      "package_prefixes": {
-        "emamie/trader": "api/trader",
-        "hafez/waas": "api/waas",
-        "hafez/shop": "api/shop"
-      }
-    },
-    "authentication": {
-      "primary_jwt_library": "firebase/php-jwt",
-      "jwt_algorithm": "RS256",
-      "jwt_services": [
-        "AppAuthService",
-        "AdminAuthService",
-        "AppAuthServerService",
-        "AdminAuthServerService"
-      ],
-      "methods": [
-        "JWT (firebase/php-jwt) - Primary authentication method",
-        "OTP",
-        "IAM Server",
-        "Nasim Token",
-        "Shad Token"
-      ],
-      "note": "tymon/jwt-auth is installed but firebase/php-jwt is the primary library used for JWT operations"
-    },
-    "middleware": [
-      "AuthorizeAdmin",
-      "AuthorizeApp",
-      "AuthSystem",
-      "SetRlsContext (for multi-tenant)"
-    ]
-  },
-  "enums": {
-    "main_app": [
-      "GroupStatusEnum",
-      "GroupTypeEnum",
-      "ProvinceEnum",
-      "UserGenderEnum",
-      "UserStatusEnum"
-    ],
-    "emamie_trader": [
-      "TradeStatusEnum",
-      "TradeTypeEnum"
-    ],
-    "hafez_waas": [
-      "CustomerTypeEnum",
-      "CustomerStatusEnum"
-    ],
-    "hafez_shop": [
-      "ModifierTypeEnum",
-      "DiscountTypeEnum",
-      "OrderStatusEnum",
-      "FulfillmentTypeEnum",
-      "PaymentStatusEnum",
-      "PaymentMethodEnum",
-      "TransactionStatusEnum",
-      "InvoiceStatusEnum",
-      "StaffStatusEnum",
-      "TimecardStatusEnum"
-    ]
-  },
-  "default_settings": {
-    "pagination": {
-      "per_page": 15
     },
     "database": {
-      "default_connection": "pgsql",
-      "charset": "utf8",
-      "timezone": "UTC"
+        "connection": "pgsql",
+        "default_connection": "pgsql",
+        "features": [
+            "UUID primary keys",
+            "JSONB columns with GIN indexes",
+            "Row Level Security (RLS)",
+            "Soft deletes",
+            "Foreign key constraints"
+        ],
+        "tables": {
+            "main_app": {
+                "users": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "columns": [
+                        "uuid",
+                        "mobile",
+                        "username",
+                        "firstname",
+                        "lastname",
+                        "noor_id",
+                        "city_id",
+                        "birth_date",
+                        "gender",
+                        "status",
+                        "is_active",
+                        "is_authenticated",
+                        "mobile_verified_at",
+                        "password",
+                        "created_at",
+                        "updated_at"
+                    ],
+                    "relationships": [
+                        "belongsTo: City",
+                        "belongsToMany: Group (via group_user pivot)"
+                    ],
+                    "soft_deletes": false
+                },
+                "groups": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "columns": [
+                        "uuid",
+                        "owner_id",
+                        "name",
+                        "type",
+                        "status",
+                        "created_at",
+                        "updated_at"
+                    ],
+                    "relationships": [
+                        "belongsTo: User (owner)",
+                        "belongsToMany: User (members via group_user pivot)"
+                    ],
+                    "soft_deletes": false
+                },
+                "group_user": {
+                    "description": "Pivot table for groups and users",
+                    "columns": [
+                        "group_id",
+                        "user_id",
+                        "role_id",
+                        "verified_at",
+                        "verified_by",
+                        "deleted_at"
+                    ],
+                    "soft_deletes": true
+                },
+                "admins": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "columns": [
+                        "uuid",
+                        "mobile",
+                        "username",
+                        "firstname",
+                        "lastname",
+                        "password",
+                        "created_at",
+                        "updated_at"
+                    ],
+                    "soft_deletes": false
+                },
+                "admin_roles": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "description": "Admin roles within services"
+                },
+                "admin_admin_roles": {
+                    "description": "Pivot table for admins and admin roles"
+                },
+                "services": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "description": "Services that admins can manage"
+                },
+                "channels": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "description": "Channels within services"
+                },
+                "departments": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "description": "Departments within channels"
+                },
+                "roles_in_group": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "description": "Roles that users can have in groups"
+                },
+                "provinces": {
+                    "primary_key": "id",
+                    "key_type": "integer",
+                    "description": "Iranian provinces"
+                },
+                "cities": {
+                    "primary_key": "id",
+                    "key_type": "integer",
+                    "description": "Iranian cities",
+                    "relationships": [
+                        "belongsTo: Province"
+                    ]
+                },
+                "otps": {
+                    "description": "One-time passwords for authentication"
+                }
+            },
+            "hafez_waas": {
+                "waas_customers": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "connection": "pgsql",
+                    "columns": [
+                        "id (UUID)",
+                        "type (tinyInteger: 1=Natural, 2=Legal)",
+                        "description (text)",
+                        "firstname",
+                        "lastname",
+                        "business_name",
+                        "display_name (required)",
+                        "mobile (indexed)",
+                        "authentication_methods (JSONB with GIN index)",
+                        "access_levels (JSONB with GIN index)",
+                        "password",
+                        "profile_image",
+                        "national_code (indexed)",
+                        "economic_code",
+                        "birth_certificate_number",
+                        "country",
+                        "province_id (indexed)",
+                        "city_id (indexed)",
+                        "address",
+                        "postal_code",
+                        "phone",
+                        "email (indexed)",
+                        "website",
+                        "birth_date",
+                        "membership_date",
+                        "status (tinyInteger: 1=Active, 2=InActive, indexed)",
+                        "created_at",
+                        "updated_at",
+                        "deleted_at"
+                    ],
+                    "indexes": [
+                        "mobile",
+                        "national_code",
+                        "email",
+                        "province_id",
+                        "city_id",
+                        "status",
+                        "type + status (composite)",
+                        "display_name",
+                        "authentication_methods (GIN)",
+                        "access_levels (GIN)"
+                    ],
+                    "soft_deletes": true,
+                    "description": "Customers (Natural/Legal persons) with flexible JSONB fields"
+                },
+                "waas_customer_accounts": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "connection": "pgsql",
+                    "description": "Customer accounts linked to customers"
+                },
+                "waas_customer_tags": {
+                    "primary_key": "uuid",
+                    "key_type": "string",
+                    "connection": "pgsql",
+                    "description": "Tags for categorizing customers"
+                },
+                "waas_customer_tag_pivot": {
+                    "description": "Pivot table for customers and tags",
+                    "connection": "pgsql"
+                }
+            },
+            "hafez_shop": {
+                "shop_modifiers": {
+                    "primary_key": "uuid",
+                    "connection": "pgsql",
+                    "soft_deletes": true
+                },
+                "shop_item_modifier_pivot": {
+                    "description": "Pivot table for products and modifiers",
+                    "connection": "pgsql"
+                },
+                "shop_discounts": {
+                    "primary_key": "uuid",
+                    "connection": "pgsql",
+                    "soft_deletes": true
+                },
+                "shop_orders": {
+                    "primary_key": "uuid",
+                    "connection": "pgsql",
+                    "relationships": [
+                        "belongsTo: Customer",
+                        "belongsTo: Staff",
+                        "hasMany: OrderItem",
+                        "hasMany: Transaction",
+                        "hasOne: Invoice"
+                    ],
+                    "soft_deletes": true
+                },
+                "shop_order_items": {
+                    "primary_key": "uuid",
+                    "connection": "pgsql",
+                    "relationships": [
+                        "belongsTo: Order",
+                        "belongsTo: Product",
+                        "belongsTo: ProductVariant"
+                    ]
+                },
+                "shop_transactions": {
+                    "primary_key": "uuid",
+                    "connection": "pgsql",
+                    "soft_deletes": true
+                },
+                "shop_invoices": {
+                    "primary_key": "uuid",
+                    "connection": "pgsql",
+                    "soft_deletes": true
+                },
+                "shop_roles": {
+                    "primary_key": "uuid",
+                    "connection": "pgsql",
+                    "soft_deletes": true
+                },
+                "shop_staff": {
+                    "primary_key": "uuid",
+                    "connection": "pgsql",
+                    "relationships": [
+                        "belongsTo: Role",
+                        "hasMany: Timecard"
+                    ],
+                    "soft_deletes": true
+                },
+                "shop_timecards": {
+                    "primary_key": "uuid",
+                    "connection": "pgsql",
+                    "relationships": [
+                        "belongsTo: Staff"
+                    ]
+                }
+            }
+        }
     },
-    "cache": {
-      "driver": "redis",
-      "prefix": "waas_api_"
+    "api": {
+        "versioning": "URL prefix (/v1/, /v2/)",
+        "route_structure": {
+            "package_routes": {
+                "location": "packages/{vendor}/{package}/routes/api.php",
+                "prefix_required": true,
+                "note": "All routes MUST be in packages with package prefix, NEVER in main routes/api.php"
+            },
+            "main_routes": {
+                "location": "routes/api.php",
+                "usage": "Only for legacy/system routes, NOT for package entities",
+                "note": "Package entities should NOT add routes here"
+            }
+        },
+        "routes": {
+            "system": "/system/v1/",
+            "admin": "/admin/v1/",
+            "app": "/app/v1/",
+            "legacy": "/api/auth/",
+            "package_prefixes": {
+                "hafez/waas": "api/waas",
+                "hafez/shop": "api/shop"
+            }
+        },
+        "authentication": {
+            "primary_jwt_library": "firebase/php-jwt",
+            "jwt_algorithm": "RS256",
+            "jwt_services": [
+                "AppAuthService",
+                "AdminAuthService",
+                "AppAuthServerService",
+                "AdminAuthServerService"
+            ],
+            "methods": [
+                "JWT (firebase/php-jwt) - Primary authentication method",
+                "OTP",
+                "IAM Server",
+                "Nasim Token",
+                "Shad Token"
+            ],
+            "note": "tymon/jwt-auth is installed but firebase/php-jwt is the primary library used for JWT operations"
+        },
+        "middleware": [
+            "AuthorizeAdmin",
+            "AuthorizeApp",
+            "AuthSystem",
+            "SetRlsContext (for multi-tenant)"
+        ]
     },
-    "logging": {
-      "channel": "stack",
-      "level": "debug"
+    "enums": {
+        "main_app": [
+            "GroupStatusEnum",
+            "GroupTypeEnum",
+            "ProvinceEnum",
+            "UserGenderEnum",
+            "UserStatusEnum"
+        ],
+        "hafez_waas": [
+            "CustomerTypeEnum",
+            "CustomerStatusEnum"
+        ],
+        "hafez_shop": [
+            "ModifierTypeEnum",
+            "DiscountTypeEnum",
+            "OrderStatusEnum",
+            "FulfillmentTypeEnum",
+            "PaymentStatusEnum",
+            "PaymentMethodEnum",
+            "TransactionStatusEnum",
+            "InvoiceStatusEnum",
+            "StaffStatusEnum",
+            "TimecardStatusEnum"
+        ]
     },
-    "package_routing": {
-      "enabled": true,
-      "active_package": null
-    }
-  },
-  "dependencies": {
-    "core": [
-      "laravel/framework: ^12.0",
-      "laravel/sanctum: ^4.0"
-    ],
-    "authentication": [
-      "firebase/php-jwt: ^6.10 (PRIMARY - Used for JWT creation and validation)",
-      "tymon/jwt-auth: ^2.1 (Installed but not primary - legacy support)"
-    ],
-    "packages": [
-      "bensampo/laravel-enum: ^6.11",
-      "morilog/jalali: ^3.4",
-      "sentry/sentry-laravel: ^4.8",
-      "zircote/swagger-php: ^4.10"
-    ],
-    "dev": [
-      "laravel/pint: ^1.13",
-      "phpunit/phpunit: ^11.0.1",
-      "fakerphp/faker: ^1.23"
-    ]
-  },
-  "file_structure": {
-    "helpers": [
-      "app/Helpers/helpers.php",
-      "app/Helpers/filesize.php",
-      "app/Helpers/datetime.php",
-      "app/Helpers/pagination.php",
-      "app/Helpers/farsi_arabic_issues.php"
-    ],
-    "openapi": "OpenApi/",
-    "config": "config/",
-    "routes": "routes/"
-  },
-  "development_workflow": {
-    "package_creation": [
-      "1. Create package structure in packages/{vendor}/{package-name}/",
-      "2. Set up composer.json with PSR-4 autoloading",
-      "3. Create Service Provider",
-      "4. Register routes",
-      "5. Create migrations",
-      "6. Add to main composer.json repositories",
-      "7. Add PSR-4 mapping in main composer.json",
-      "8. Register Service Provider"
-    ],
-    "testing": {
-      "framework": "PHPUnit",
-      "package_testing": "Orchestra Testbench",
-      "test_locations": [
-        "tests/Feature/",
-        "tests/Unit/",
-        "packages/*/tests/"
-      ]
-    }
-  },
-  "twelve_factor": {
-    "i_codebase": "Monorepo with packages",
-    "ii_dependencies": "Composer with path repositories",
-    "iii_config": "Environment variables via .env",
-    "iv_backing_services": "PostgreSQL, Redis",
-    "v_build_release_run": "Docker-based deployment",
-    "vi_processes": "Stateless processes",
-    "vii_port_binding": "Self-contained with port config",
-    "viii_concurrency": "Horizontal scaling ready",
-    "ix_disposability": "Fast startup, graceful shutdown",
-    "x_dev_prod_parity": "Docker for consistency",
-    "xi_logs": "stdout/stderr via Laravel logging",
-    "xii_admin_processes": "Artisan commands"
-  },
-  "entity_creation_pattern": {
-    "workflow": "When creating a new entity, follow this complete structure in a package",
-    "required_files": [
-      "Migration: packages/{vendor}/{package}/database/migrations/YYYY_MM_DD_HHMMSS_create_{table}_table.php",
-      "Seeder: packages/{vendor}/{package}/database/seeders/{Entity}Seeder.php",
-      "Model: packages/{vendor}/{package}/src/Models/{Entity}.php",
-      "Enum: packages/{vendor}/{package}/src/Enums/{Entity}StatusEnum.php (if needed)",
-      "Repository Interface: packages/{vendor}/{package}/src/Repositories/Contracts/{Entity}RepositoryInterface.php",
-      "Repository: packages/{vendor}/{package}/src/Repositories/{Entity}Repository.php",
-      "Service Interface: packages/{vendor}/{package}/src/Services/Contracts/{Entity}ServiceInterface.php (if needed)",
-      "Service: packages/{vendor}/{package}/src/Services/{Entity}Service.php (if needed)",
-      "Form Request: packages/{vendor}/{package}/src/Http/Requests/{Store|Update}{Entity}Request.php",
-      "Resource: packages/{vendor}/{package}/src/Http/Resources/{Entity}Resource.php",
-      "Controller: packages/{vendor}/{package}/src/Http/Controllers/{Admin|App}/V1/{Entity}Controller.php"
-    ],
-    "model_pattern": {
-      "traits": ["HasFactory", "SoftDeletes", "HasVersion4Uuids"],
-      "connection": "config('{package}.database.connection', 'pgsql')",
-      "primary_key": "UUID (string, not auto-incrementing)",
-      "key_settings": {
-        "incrementing": false,
-        "keyType": "string"
-      },
-      "required_methods": ["casts()", "relationships", "boot() for UUID generation"]
+    "default_settings": {
+        "pagination": {
+            "per_page": 15
+        },
+        "database": {
+            "default_connection": "pgsql",
+            "charset": "utf8",
+            "timezone": "UTC"
+        },
+        "cache": {
+            "driver": "redis",
+            "prefix": "waas_api_"
+        },
+        "logging": {
+            "channel": "stack",
+            "level": "debug"
+        },
+        "package_routing": {
+            "enabled": true,
+            "active_package": null
+        }
     },
-    "repository_pattern": {
-      "interface_location": "src/Repositories/Contracts/{Entity}RepositoryInterface.php",
-      "implementation_location": "src/Repositories/{Entity}Repository.php",
-      "required_methods": [
-        "getAll{Entity}s(Request): LengthAwarePaginator",
-        "get{Entity}ById(string): {Entity}",
-        "create{Entity}(array): {Entity}",
-        "update{Entity}(string, array): {Entity}",
-        "delete{Entity}(string): bool"
-      ],
-      "features": ["Filtering", "Searching", "Pagination", "Transactions"]
+    "dependencies": {
+        "core": [
+            "laravel/framework: ^12.0",
+            "laravel/sanctum: ^4.0"
+        ],
+        "authentication": [
+            "firebase/php-jwt: ^6.10 (PRIMARY - Used for JWT creation and validation)",
+            "tymon/jwt-auth: ^2.1 (Installed but not primary - legacy support)"
+        ],
+        "packages": [
+            "bensampo/laravel-enum: ^6.11",
+            "morilog/jalali: ^3.4",
+            "sentry/sentry-laravel: ^4.8",
+            "zircote/swagger-php: ^4.10"
+        ],
+        "dev": [
+            "laravel/pint: ^1.13",
+            "phpunit/phpunit: ^11.0.1",
+            "fakerphp/faker: ^1.23"
+        ]
     },
-    "controller_pattern": {
-      "location": "src/Http/Controllers/{Admin|App}/V1/{Entity}Controller.php",
-      "required_methods": ["list()", "store()", "single()", "update()", "delete()"],
-      "features": [
-        "OpenAPI annotations",
-        "Form Request validation",
-        "Resource transformation",
-        "ApiResponseClass for responses"
-      ],
-      "openapi_required": true
+    "file_structure": {
+        "helpers": [
+            "app/Helpers/helpers.php",
+            "app/Helpers/filesize.php",
+            "app/Helpers/datetime.php",
+            "app/Helpers/pagination.php",
+            "app/Helpers/farsi_arabic_issues.php"
+        ],
+        "openapi": "OpenApi/",
+        "config": "config/",
+        "routes": "routes/"
     },
-    "route_pattern": {
-      "location": "packages/{vendor}/{package}/routes/api.php",
-      "prefix_required": true,
-      "prefix_examples": [
-        "api/trader",
+    "development_workflow": {
+        "package_creation": [
+            "1. Create package structure in packages/{vendor}/{package-name}/",
+            "2. Set up composer.json with PSR-4 autoloading",
+            "3. Create Service Provider",
+            "4. Register routes",
+            "5. Create migrations",
+            "6. Add to main composer.json repositories",
+            "7. Add PSR-4 mapping in main composer.json",
+            "8. Register Service Provider"
+        ],
+        "testing": {
+            "framework": "PHPUnit",
+            "package_testing": "Orchestra Testbench",
+            "test_locations": [
+                "tests/Feature/",
+                "tests/Unit/",
+                "packages/*/tests/"
+            ]
+        }
+    },
+    "twelve_factor": {
+        "i_codebase": "Monorepo with packages",
+        "ii_dependencies": "Composer with path repositories",
+        "iii_config": "Environment variables via .env",
+        "iv_backing_services": "PostgreSQL, Redis",
+        "v_build_release_run": "Docker-based deployment",
+        "vi_processes": "Stateless processes",
+        "vii_port_binding": "Self-contained with port config",
+        "viii_concurrency": "Horizontal scaling ready",
+        "ix_disposability": "Fast startup, graceful shutdown",
+        "x_dev_prod_parity": "Docker for consistency",
+        "xi_logs": "stdout/stderr via Laravel logging",
+        "xii_admin_processes": "Artisan commands"
+    },
+    "entity_creation_pattern": {
+        "workflow": "When creating a new entity, follow this complete structure in a package",
+        "required_files": [
+            "Migration: packages/{vendor}/{package}/database/migrations/YYYY_MM_DD_HHMMSS_create_{table}_table.php",
+            "Seeder: packages/{vendor}/{package}/database/seeders/{Entity}Seeder.php",
+            "Model: packages/{vendor}/{package}/src/Models/{Entity}.php",
+            "Enum: packages/{vendor}/{package}/src/Enums/{Entity}StatusEnum.php (if needed)",
+            "Repository Interface: packages/{vendor}/{package}/src/Repositories/Contracts/{Entity}RepositoryInterface.php",
+            "Repository: packages/{vendor}/{package}/src/Repositories/{Entity}Repository.php",
+            "Service Interface: packages/{vendor}/{package}/src/Services/Contracts/{Entity}ServiceInterface.php (if needed)",
+            "Service: packages/{vendor}/{package}/src/Services/{Entity}Service.php (if needed)",
+            "Form Request: packages/{vendor}/{package}/src/Http/Requests/{Store|Update}{Entity}Request.php",
+            "Resource: packages/{vendor}/{package}/src/Http/Resources/{Entity}Resource.php",
+            "Controller: packages/{vendor}/{package}/src/Http/Controllers/{Admin|App}/V1/{Entity}Controller.php"
+        ],
+        "model_pattern": {
+            "traits": [
+                "HasFactory",
+                "SoftDeletes",
+                "HasVersion4Uuids"
+            ],
+            "connection": "config('{package}.database.connection', 'pgsql')",
+            "primary_key": "UUID (string, not auto-incrementing)",
+            "key_settings": {
+                "incrementing": false,
+                "keyType": "string"
+            },
+            "required_methods": [
+                "casts()",
+                "relationships",
+                "boot() for UUID generation"
+            ]
+        },
+        "repository_pattern": {
+            "interface_location": "src/Repositories/Contracts/{Entity}RepositoryInterface.php",
+            "implementation_location": "src/Repositories/{Entity}Repository.php",
+            "required_methods": [
+                "getAll{Entity}s(Request): LengthAwarePaginator",
+                "get{Entity}ById(string): {Entity}",
+                "create{Entity}(array): {Entity}",
+                "update{Entity}(string, array): {Entity}",
+                "delete{Entity}(string): bool"
+            ],
+            "features": [
+                "Filtering",
+                "Searching",
+                "Pagination",
+                "Transactions"
+            ]
+        },
+        "controller_pattern": {
+            "location": "src/Http/Controllers/{Admin|App}/V1/{Entity}Controller.php",
+            "required_methods": [
+                "list()",
+                "store()",
+                "single()",
+                "update()",
+                "delete()"
+            ],
+            "features": [
+                "OpenAPI annotations",
+                "Form Request validation",
+                "Resource transformation",
+                "ApiResponseClass for responses"
+            ],
+            "openapi_required": true
+        },
+        "route_pattern": {
+            "location": "packages/{vendor}/{package}/routes/api.php",
+            "prefix_required": true,
+"prefix_examples": [
         "api/waas"
       ],
-      "route_structure": {
-        "admin": "admin/v1/{entity}",
-        "app": "app/v1/{entity}",
-        "system": "system/v1/{entity}"
-      },
-      "registration": "Routes loaded via ServiceProvider->loadRoutes() method",
-      "critical_note": "NEVER add routes directly to main routes/api.php - all routes must be in packages with package prefix"
+            "route_structure": {
+                "admin": "admin/v1/{entity}",
+                "app": "app/v1/{entity}",
+                "system": "system/v1/{entity}"
+            },
+            "registration": "Routes loaded via ServiceProvider->loadRoutes() method",
+            "critical_note": "NEVER add routes directly to main routes/api.php - all routes must be in packages with package prefix"
+        },
+        "service_provider_registration": {
+            "repository_binding": "Register in register() method: $this->app->bind(Interface::class, Implementation::class)",
+            "service_binding": "Register service bindings if service layer exists",
+            "route_loading": "Load routes in boot() method via loadRoutes() with package prefix"
+        }
     },
-    "service_provider_registration": {
-      "repository_binding": "Register in register() method: $this->app->bind(Interface::class, Implementation::class)",
-      "service_binding": "Register service bindings if service layer exists",
-      "route_loading": "Load routes in boot() method via loadRoutes() with package prefix"
+    "auto_update": {
+        "instructions": "This file should be updated when:",
+        "triggers": [
+            "Adding new packages to composer.json",
+            "Creating new database migrations",
+            "Adding new models or tables",
+            "Changing authentication methods",
+            "Adding new enums or configuration",
+            "Modifying package structure",
+            "Creating new entities"
+        ],
+        "update_process": [
+            "1. Review composer.json for dependency changes",
+            "2. Check database/migrations for schema updates",
+            "3. Review packages/ directory for new packages",
+            "4. Update relevant sections in this JSON file",
+            "5. Add new entity to package's models and tables sections",
+            "6. Verify JSON validity after updates"
+        ],
+        "last_updated": "2026-02-10",
+        "note": "AI assistant should proactively update this file when detecting changes during development, especially when creating new entities"
+    },
+    "entity_creation": {
+        "route_pattern": {
+            "prefix_examples": [
+                "api/waas"
+            ]
+        }
     }
-  },
-  "auto_update": {
-    "instructions": "This file should be updated when:",
-    "triggers": [
-      "Adding new packages to composer.json",
-      "Creating new database migrations",
-      "Adding new models or tables",
-      "Changing authentication methods",
-      "Adding new enums or configuration",
-      "Modifying package structure",
-      "Creating new entities"
-    ],
-    "update_process": [
-      "1. Review composer.json for dependency changes",
-      "2. Check database/migrations for schema updates",
-      "3. Review packages/ directory for new packages",
-      "4. Update relevant sections in this JSON file",
-      "5. Add new entity to package's models and tables sections",
-      "6. Verify JSON validity after updates"
-    ],
-    "last_updated": "2026-02-10",
-    "note": "AI assistant should proactively update this file when detecting changes during development, especially when creating new entities"
-  }
 }

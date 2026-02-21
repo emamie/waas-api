@@ -7,7 +7,7 @@ trait HasPackageDomainRouting
     /**
      * Check if routes should be loaded based on active package configuration
      *
-     * @param string $packageName The full package name (e.g., 'emamie/trader')
+     * @param string $packageName The full package name (e.g., 'hafez/waas')
      * @return bool
      */
     protected function shouldLoadRoutes(string $packageName): bool

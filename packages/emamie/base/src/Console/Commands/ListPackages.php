@@ -30,7 +30,6 @@ class ListPackages extends Command
 
         // Available packages
         $packages = [
-            'trader' => 'emamie/trader',
             'waas' => 'hafez/waas',
             'shop' => 'hafez/shop',
         ];
@@ -78,14 +77,13 @@ class ListPackages extends Command
         $this->line('  php artisan package:serve <package-short-name>');
         $this->line('');
         $this->info('To set active package, add to .env:');
-        $this->line('  ACTIVE_PACKAGE=emamie/trader');
         $this->line('  ACTIVE_PACKAGE=hafez/waas');
         $this->line('  ACTIVE_PACKAGE=  (empty to load all packages)');
         $this->line('');
         $this->info('Note: Base package routes always load regardless of active package.');
         $this->line('');
         $this->info('Example:');
-        $this->line('  php artisan package:serve trader');
+        $this->line('  php artisan package:serve waas');
 
         return Command::SUCCESS;
     }

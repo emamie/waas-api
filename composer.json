@@ -2,14 +2,16 @@
     "name": "hafez/waas-api",
     "type": "project",
     "description": "Hafez Website as service API.",
-    "keywords": ["laravel", "framework"],
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.2",
         "bensampo/laravel-enum": "^6.11",
         "emamie/base": "@dev",
         "emamie/storage": "@dev",
-        "emamie/trader": "@dev",
         "firebase/php-jwt": "^6.10",
         "hafez/shop": "@dev",
         "hafez/waas": "@dev",
@@ -37,10 +39,6 @@
         },
         {
             "type": "path",
-            "url": "./packages/emamie/trader"
-        },
-        {
-            "type": "path",
             "url": "./packages/emamie/storage"
         },
         {
@@ -59,17 +57,14 @@
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/",
             "Emamie\\Base\\": "packages/emamie/base/src/",
-            "Emamie\\Trader\\": "packages/emamie/trader/src/",
             "Emamie\\Storage\\": "packages/emamie/storage/src/",
             "Hafez\\Waas\\": "packages/hafez/waas/src/",
             "Hafez\\Waas\\Database\\Seeders\\": "packages/hafez/waas/database/seeders/",
             "Hafez\\Shop\\": "packages/hafez/shop/src/",
             "Hafez\\Shop\\Database\\Seeders\\": "packages/hafez/shop/database/seeders/",
-            "Emamie\\Base\\Database\\Seeders\\": "packages/emamie/base/database/seeders/",
-            "Emamie\\Trader\\Database\\Seeders\\": "packages/emamie/trader/database/seeders/"
+            "Emamie\\Base\\Database\\Seeders\\": "packages/emamie/base/database/seeders/"
         },
-        "classmap": [
-        ],
+        "classmap": [],
         "files": [
             "app/Helpers/helpers.php",
             "app/Helpers/filesize.php",
@@ -81,7 +76,6 @@
     "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/",
-            "Emamie\\Trader\\Tests\\": "packages/emamie/trader/tests/",
             "Hafez\\Shop\\Tests\\": "packages/hafez/shop/tests/"
         }
     },

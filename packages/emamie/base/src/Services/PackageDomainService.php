@@ -7,7 +7,7 @@ class PackageDomainService
     /**
      * Get the currently active package
      *
-     * @return string|null The active package name (e.g., 'emamie/trader') or null if none is set
+     * @return string|null The active package name (e.g., 'hafez/waas') or null if none is set
      */
     public function getActivePackage(): ?string
     {
@@ -20,7 +20,7 @@ class PackageDomainService
     /**
      * Set the active package
      *
-     * @param string|null $packageName The package name to set as active (e.g., 'emamie/trader')
+     * @param string|null $packageName The package name to set as active (e.g., 'hafez/waas')
      * @return void
      */
     public function setActivePackage(?string $packageName): void
@@ -46,7 +46,6 @@ class PackageDomainService
     public function getAvailablePackages(): array
     {
         return [
-            'trader' => 'emamie/trader',
             'waas' => 'hafez/waas',
             'shop' => 'hafez/shop',
         ];
@@ -55,7 +54,7 @@ class PackageDomainService
     /**
      * Get full package name from short name
      *
-     * @param string $shortName The short package name (e.g., 'trader')
+     * @param string $shortName The short package name (e.g., 'waas')
      * @return string|null The full package name or null if not found
      */
     public function getFullPackageName(string $shortName): ?string

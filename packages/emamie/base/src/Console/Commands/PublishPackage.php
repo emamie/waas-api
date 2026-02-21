@@ -14,7 +14,7 @@ class PublishPackage extends Command
      * @var string
      */
     protected $signature = 'package:publish 
-                            {package : The package name (e.g., trader, waas, or full name like emamie/trader)}
+                            {package : The package name (e.g., waas, shop, or full name like hafez/waas)}
                             {--config : Publish configuration files only}
                             {--migrations : Publish migrations only}
                             {--seed : Run seeders only}
@@ -34,7 +34,6 @@ class PublishPackage extends Command
      * @var array
      */
     protected $packageMap = [
-        'trader' => 'emamie/trader',
         'waas' => 'hafez/waas',
         'shop' => 'hafez/shop',
         'base' => 'emamie/base',

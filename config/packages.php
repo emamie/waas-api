@@ -11,7 +11,6 @@ return [
     | Set to null or empty to load all packages (production mode).
     |
     | Available packages:
-    | - 'emamie/trader' - Trader package
     | - 'hafez/waas' - WAAS package
     |
     */

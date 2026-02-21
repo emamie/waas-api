@@ -13,7 +13,7 @@ class ServePackage extends Command
      * @var string
      */
     protected $signature = 'package:serve 
-                            {package : The package name (e.g., trader)}
+                            {package : The package name (e.g., waas)}
                             {--port=8000 : The port to serve the application on}
                             {--host=127.0.0.1 : The host to serve the application on}';
 
@@ -35,7 +35,6 @@ class ServePackage extends Command
 
         // Map short names to full package names
         $packageMap = [
-            'trader' => 'emamie/trader',
             'waas' => 'hafez/waas',
             'shop' => 'hafez/shop',
         ];

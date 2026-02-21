@@ -14,9 +14,7 @@ class DatabaseSeeder extends Seeder
      * 
      * Examples:
      * - php artisan package:publish waas --migrate --seed
-     * - php artisan package:publish trader --migrate --seed
      * - php artisan package:publish hafez/waas --seed (run seeders only)
-     * - php artisan package:publish emamie/trader --migrate (run migrations only)
      */
     public function run(): void
     {
